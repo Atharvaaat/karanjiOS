@@ -926,6 +926,51 @@ html[data-theme="dark"] .ms-c { background: linear-gradient(145deg, #475569, #33
 .kr-stats b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; } .kr-stats span { font-size: 11px; color: var(--text-2); }
 .kr-best { color: #e8486b; font-weight: 700; font-size: 13px; }
 
+/* Karan Runaway: speed gauge, Aat, caught cinematic */
+.kr-spd { position: relative; width: 120px; height: 14px; border-radius: 7px; background: rgba(0,0,0,.35); overflow: hidden; margin-top: 6px; font-size: 10px; font-weight: 800; }
+.kr-spd i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #34d399, #facc15, #ef4444); transition: width .3s; }
+.kr-spd span { position: relative; padding-left: 7px; line-height: 14px; }
+.kr-pw.ulta i { background: linear-gradient(90deg, #facc15, #f97316); }
+.kr-aat { position: absolute; width: 170px; height: 184px; z-index: 6; pointer-events: none; display: none; cursor: pointer; }
+.kr-aat.show { display: block; pointer-events: auto; }
+.kr-aat.l { left: -6px; bottom: 18%; animation: aat-l .55s cubic-bezier(.18,1.35,.4,1) both; }
+.kr-aat.r { right: -6px; bottom: 26%; animation: aat-r .55s cubic-bezier(.18,1.35,.4,1) both; }
+.kr-aat.b { left: 50%; bottom: -14px; margin-left: -85px; animation: aat-b .55s cubic-bezier(.18,1.35,.4,1) both; }
+.kr-aat.l.bye { animation: aat-l-out .35s ease-in forwards; } .kr-aat.r.bye { animation: aat-r-out .35s ease-in forwards; } .kr-aat.b.bye { animation: aat-b-out .35s ease-in forwards; }
+@keyframes aat-l { from { transform: translateX(-120%) rotate(-25deg); } } @keyframes aat-r { from { transform: translateX(120%) rotate(25deg); } } @keyframes aat-b { from { transform: translateY(110%); } }
+@keyframes aat-l-out { to { transform: translateX(-120%) rotate(-30deg); } } @keyframes aat-r-out { to { transform: translateX(120%) rotate(30deg); } } @keyframes aat-b-out { to { transform: translateY(110%); } }
+.kr-aat-face { position: absolute; inset: 24px 10px 0; animation: aat-wobble .5s ease-in-out infinite alternate; filter: drop-shadow(0 8px 18px rgba(0,0,0,.35)); }
+.kr-aat.chor .kr-aat-face { animation: aat-sneak .25s ease-in-out infinite alternate; }
+@keyframes aat-wobble { from { transform: rotate(-6deg); } to { transform: rotate(6deg) translateY(-4px); } }
+@keyframes aat-sneak { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+.kr-aat-say { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #fff; color: #111827; font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.25); animation: kr-pop .35s cubic-bezier(.18,1.25,.4,1) .1s both; }
+.kr-aat.l .kr-aat-say { left: 20px; transform: none; } .kr-aat.r .kr-aat-say { left: auto; right: 20px; transform: none; }
+.kr-aat-tag { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); background: #ef4444; color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
+.kr-cine { position: absolute; inset: 0; z-index: 8; display: none; overflow: hidden; cursor: pointer; }
+.kr-cine.show { display: block; }
+.kr-snap { position: absolute; inset: 0; background: #fff; animation: snap .26s ease-out forwards; }
+@keyframes snap { from { opacity: .95; } to { opacity: 0; } }
+.kr-hearts i { position: absolute; bottom: -40px; width: 26px; height: 26px; animation: heartup 2.6s ease-in forwards; }
+.kr-hearts i::before, .kr-hearts i::after { content: ""; position: absolute; top: 0; width: 15px; height: 24px; background: #f43f5e; border-radius: 15px 15px 0 0; }
+.kr-hearts i::before { left: 13px; transform: rotate(-45deg); transform-origin: 0 100%; } .kr-hearts i::after { left: -2px; transform: rotate(45deg); transform-origin: 100% 100%; }
+@keyframes heartup { to { transform: translateY(-120vh) rotate(25deg); opacity: 0; } }
+.kr-slam { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; font-weight: 900; font-style: italic; letter-spacing: -1px; color: #fff; -webkit-text-stroke: 2px #7f1d1d; text-shadow: 0 6px 0 #7f1d1d, 0 12px 30px rgba(0,0,0,.5); }
+.kr-slam span { display: block; opacity: 0; line-height: 1; }
+.kr-slam .s1 { font-size: clamp(40px, 8vw, 86px); color: #fde047; } .kr-slam .s2 { font-size: clamp(46px, 10vw, 110px); color: #fb7185; } .kr-slam .s3 { font-size: clamp(24px, 5vw, 56px); color: #fff; background: #e11d48; padding: 6px 18px; border-radius: 10px; -webkit-text-stroke: 0; text-shadow: 0 4px 0 #7f1d1d; margin-top: 10px; transform: rotate(-3deg); }
+.kr-slam.in1 .s1, .kr-slam.in2 .s2, .kr-slam.in3 .s3 { animation: slam .45s cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes slam { 0% { opacity: 0; transform: scale(3.2) rotate(-8deg); } 60% { opacity: 1; transform: scale(.92) rotate(-3deg); } 100% { opacity: 1; transform: scale(1) rotate(-3deg); } }
+.kr-cine.sad { background: rgba(0,0,0,.35); animation: fadein .8s; }
+.kr-rain i { position: absolute; top: -40px; width: 1.5px; height: 46px; background: linear-gradient(transparent, rgba(220,230,255,.75)); animation: rain linear infinite; }
+@keyframes rain { to { transform: translateY(120vh) translateX(-30px); } }
+.kr-letterbox { position: absolute; left: 0; right: 0; height: 11%; background: #000; animation: lb .8s ease-out both; } .kr-letterbox.t { top: 0; } .kr-letterbox.b { bottom: 0; }
+@keyframes lb { from { height: 0; } }
+.kr-later { position: absolute; top: 15%; width: 100%; text-align: center; color: rgba(255,255,255,.6); font-size: 14px; letter-spacing: 6px; text-transform: uppercase; animation: fadein 1.2s .3s both; }
+.kr-type { position: absolute; top: 44%; width: 100%; text-align: center; color: #f5f5f4; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: clamp(20px, 3.6vw, 40px); text-shadow: 0 2px 12px rgba(0,0,0,.6); padding: 0 6%; }
+.kr-type::after { content: "|"; animation: ai-blink 1s steps(1) infinite; margin-left: 2px; }
+.kr-typesub { position: absolute; top: 58%; width: 100%; text-align: center; color: rgba(255,255,255,.65); font-size: 14px; opacity: 0; transition: opacity .8s; }
+.kr-typesub.in { opacity: 1; }
+.kr-skip { position: absolute; right: 16px; bottom: 14%; font-size: 11px; color: rgba(255,255,255,.55); }
+
 /* ============ illustrated app icons ============ */
 .appicon.art { background: none !important; box-shadow: none; border-radius: 0; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.28)) drop-shadow(0 3px 6px rgba(0,0,0,.14)); }
 .appicon.art svg { display: block; width: 100%; height: 100%; }
@@ -7526,7 +7571,8 @@ K.apps.register({
   description: 'Run, Karan, run. The Fan Club wants selfies.', keywords: 'runner subway surfers temple run endless game run chase', categories: ['Games'], exec: 'karan-runaway',
   create(win) {
     const cv = K.h('canvas.kr-cv'); const hud = K.h('div.kr-hud'); const over = K.h('div.kr-over'); const pauseBtn = K.h('button.kr-pause', { title: 'Pause (P)', html: K.icon('pause', 16), onclick: () => togglePause() });
-    win.body.append(K.h('div.kr-wrap', cv, hud, pauseBtn, over)); win.body.tabIndex = -1;
+    const aatEl = K.h('div.kr-aat', { title: 'Tap to shoo Aat away' }); const cine = K.h('div.kr-cine');
+    win.body.append(K.h('div.kr-wrap', cv, hud, pauseBtn, aatEl, cine, over)); win.body.tabIndex = -1;
     const ctx = cv.getContext('2d');
 
     /* ---------- world constants ---------- */
@@ -7535,14 +7581,21 @@ K.apps.register({
       cow: { w: 1.05, h: 1.0, d: 1.2, kind: 'block', name: 'a cow' }, auto: { w: 1.1, h: 1.25, d: 1.8, kind: 'block', name: 'an auto-rickshaw' },
       aunty: { w: .8, h: 1.15, d: .6, kind: 'block', name: 'an aunty' }, barricade: { w: 1.1, h: .48, d: .3, kind: 'low', name: 'a barricade' },
       pothole: { w: 1.0, h: .02, d: 1.1, kind: 'low', name: 'a pothole' }, banana: { w: .5, h: .08, d: .4, kind: 'low', name: 'a banana peel' },
-      banner: { w: 1.2, h: 1.45, d: .25, kind: 'high', clear: .78, name: 'Sharma ji’s banner' }
+      banner: { w: 1.2, h: 1.45, d: .25, kind: 'high', clear: .78, name: 'Sharma ji’s banner' },
+      dadi: { w: .8, h: 1.1, d: .6, kind: 'block', name: 'Dadi' }, chappal: { w: .55, h: .25, d: .35, kind: 'high', clear: .78, name: 'Mummy’s chappal' },
+      baraat: { w: 1.15, h: 1.25, d: 1.0, kind: 'block', name: 'a baraat' }, aat: { w: .8, h: 1.15, d: .5, kind: 'block', name: 'Aat' }
     };
-    const LINES = { fans: ['Karan wait!', 'One selfie!', 'Notice me!', 'Autograph pls!', 'Karan ji!!', 'Instagram ID?', 'Just one reel!', 'Why u running?'], aunty: ['Shaadi kab karoge?', 'Beta, salary kitni hai?', 'Sharma ji ka beta…', 'Itne patle kyun ho?'] };
+    const LINES = { fans: ['Karan wait!', 'One selfie!', 'Notice me!', 'Autograph pls!', 'Karan ji!!', 'Instagram ID?', 'Just one reel!', 'Why u running?'], aunty: ['Shaadi kab karoge?', 'Beta, salary kitni hai?', 'Sharma ji ka beta…', 'Itne patle kyun ho?'],
+      dadi: ['Beta, pota-poti ka shakal dikha de!', 'Shaadi kab karega re?', 'Kitna patla ho gaya hai!', 'Khana kha ke ja beta!', 'Meri saheli ki poti hai…'],
+      baraat: ['Aaj mere yaar ki shaadi hai!', 'Naach Karan naach!', 'Nagin dance karo!', 'Tera number next hai!'],
+      aat: ['Bhai reel bana raha hu, ruk!', 'Bhai ek like kar de!', 'Bhai story mein aaja!', 'Bhai trending hai ye!'] };
     const CAUSE = {
       cow: ['Cow 1, Karan 0. The cow did not even move.', 'Never challenge a cow to a staring contest.'], auto: ['Bhaiya, meter se chaloge? Apparently not.', 'Out-ran the fans. Not the auto.'],
       aunty: ['The aunty asked about marriage. You froze. The Fan Club didn’t.', 'Shaadi kab karoge? Today, apparently.'], barricade: ['Work in progress since 1998. Your career too, now.', 'The barricade has a 100% success rate.'],
       pothole: ['Municipality 1, Karan 0.', 'That pothole had its own PIN code.'], banana: ['Defeated by a banana peel. Classic.', 'Slipped on a banana. Very 1920s of you.'],
-      banner: ['Sharma ji’s son would have slid under that.', 'Knocked out by someone else’s achievements.'], stumble: ['Too many stumbles. The Fan Club caught up.', 'Caught! 47 selfies taken. Reputation: ruined.', 'They got the autograph. And your phone number.']
+      banner: ['Sharma ji’s son would have slid under that.', 'Knocked out by someone else’s achievements.'],
+      dadi: ['Dadi pakad liya. Pota-poti ki demand ab official hai.', 'Never outrun a dadi on a mission.'], chappal: ['Mummy’s chappal never misses. Physics agrees.', 'Hit by a chappal at 80 km/h. Respect to Mummy.'],
+      baraat: ['Pulled into the baraat. Nagin dance is now mandatory.', 'You danced. They caught you. Both are embarrassing.'], aat: ['Aat was making a reel. You are now the reel.', 'Aat: “Bhai ruk na.” You stopped. Permanently.'], stumble: ['Too many stumbles. The Fan Club caught up.', 'Caught! 47 selfies taken. Reputation: ruined.', 'They got the autograph. And your phone number.']
     };
     const pick = a => a[Math.floor(Math.random() * a.length)];
     const hash = n => { let x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -7550,7 +7603,7 @@ K.apps.register({
     /* ---------- state ---------- */
     let S, raf, last = 0, state = 'menu', bank = +(localStorage.getItem('kos.kr.bank.' + K.session.user.name) || 0), best = K.best.get('runaway');
     function reset() {
-      S = { dist: 0, speed: 9.5, lane: 0, x: 0, y: 0, vy: 0, slide: 0, stumbleT: 0, danger: .85, coins: 0, score: 0, objs: [], nextZ: 26, parts: [], shake: 0, mult: 1, chai: 0, magnet: 0, time: 0, bubbles: [], bubbleT: 1, flash: 0, cause: null, fanPhase: 0, laneT: 0, combo: 0 };
+      S = { dist: 0, speed: 9, ulta: 0, aatT: 9 + Math.random() * 6, lvl: 0, lane: 0, x: 0, y: 0, vy: 0, slide: 0, stumbleT: 0, danger: .85, coins: 0, score: 0, objs: [], nextZ: 26, parts: [], shake: 0, mult: 1, chai: 0, magnet: 0, time: 0, bubbles: [], bubbleT: 1, flash: 0, cause: null, fanPhase: 0, laneT: 0, combo: 0 };
       spawnUntil(FAR + 10);
     }
     /* ---------- spawning ---------- */
@@ -7559,21 +7612,26 @@ K.apps.register({
         const z = S.nextZ - S.dist; const diff = Math.min(1, S.dist / 1800);
         const r = Math.random(); const lanes = [-1, 0, 1].sort(() => Math.random() - .5);
         if (S.dist < 30) { coinsRow(z, 0, 6); S.nextZ += 12; continue; }
-        if (r < .12 + diff * .08) { // two blocks, one escape
-          const free = lanes[0]; lanes.slice(1).forEach(l => add(pick(['cow', 'auto', 'aunty', 'cow']), l, z)); coinsRow(z - 4, free, 6);
-        } else if (r < .42) { // jumpable or slidable across all lanes, coins arc
-          const t = pick(['barricade', 'banner', 'barricade', 'banner', 'pothole']); const n = Math.random() < .5 + diff * .3 ? 3 : 2; lanes.slice(0, n).forEach(l => add(t, l, z)); coinsArc(z, lanes[0], t);
-        } else if (r < .7) { // mixed
-          add(pick(['cow', 'auto', 'aunty']), lanes[0], z); add(pick(['barricade', 'banner', 'banana', 'pothole']), lanes[1], z + 1.5); coinsRow(z - 3, lanes[2], 7);
+        const BLOCK = ['cow', 'auto', 'aunty', 'dadi', 'aat', 'dadi', 'aat'], LOW = ['barricade', 'pothole', 'banana'], HIGH = ['banner', 'chappal', 'chappal'];
+        if (r < .1 + diff * .06) { // two blocks, one escape
+          const free = lanes[0]; lanes.slice(1).forEach(l => add(pick(BLOCK.filter(b => b !== 'dadi')), l, z)); coinsRow(z - 4, free, 6);
+        } else if (r < .2) { // baraat across two lanes
+          const pair = Math.random() < .5 ? [-1, 0] : [0, 1]; pair.forEach((l, k) => add('baraat', l, z + k * .4)); coinsRow(z - 3, pair.includes(-1) ? 1 : -1, 7);
+        } else if (r < .3) { // dadi wandering across lanes
+          add('dadi', lanes[0], z + 4); coinsRow(z - 2, lanes[1], 6);
+        } else if (r < .5) { // jumpable or slidable across lanes, coins arc
+          const t = Math.random() < .5 ? pick(LOW) : pick(HIGH); const n = Math.random() < .5 + diff * .3 ? 3 : 2; lanes.slice(0, n).forEach(l => add(t, l, z)); coinsArc(z, lanes[0], t === 'chappal' ? 'banner' : t);
+        } else if (r < .74) { // mixed
+          add(pick(BLOCK), lanes[0], z); add(pick(LOW.concat(HIGH)), lanes[1], z + 1.5); coinsRow(z - 3, lanes[2], 7);
         } else if (r < .93) { // single + coins
-          add(pick(['banana', 'pothole', 'barricade', 'cow', 'auto']), lanes[0], z); coinsRow(z - 2, lanes[1], 8);
+          add(pick(LOW.concat(HIGH, BLOCK)), lanes[0], z); coinsRow(z - 2, lanes[1], 8);
         } else { // power-up
           S.objs.push({ t: Math.random() < .55 ? 'chai' : 'phones', lane: lanes[0], z, y: .55, power: true }); coinsRow(z + 3, lanes[1], 5);
         }
         S.nextZ += 11 - diff * 3 + Math.random() * 6;
       }
     }
-    function add(t, lane, z) { const o = Object.assign({ t, lane, z }, OB[t]); if (t === 'aunty') o.say = pick(LINES.aunty); if (t === 'banner') o.text = pick(['SHARMA JI KA BETA TOPPED AGAIN', 'CONGRATS PINTU ON IIT', 'BUNTY WEDS BABLI', 'TUITION CLASSES 99% GUARANTEED']); if (t === 'barricade') o.text = pick(['WORK IN PROGRESS SINCE 1998', 'ROAD CLOSED (MAYBE)', 'DIVERSION →']); S.objs.push(o); }
+    function add(t, lane, z) { const o = Object.assign({ t, lane, z }, OB[t]); if (t === 'aunty') o.say = pick(LINES.aunty); if (t === 'dadi') { o.say = pick(LINES.dadi); o.vx = (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .2); } if (t === 'baraat') o.say = pick(LINES.baraat); if (t === 'aat') o.say = pick(LINES.aat); if (t === 'chappal') { o.vz = 7 + Math.random() * 3; o.spin = Math.random() * 6; } if (t === 'banner') o.text = pick(['SHARMA JI KA BETA TOPPED AGAIN', 'CONGRATS PINTU ON IIT', 'BUNTY WEDS BABLI', 'TUITION CLASSES 99% GUARANTEED']); if (t === 'barricade') o.text = pick(['WORK IN PROGRESS SINCE 1998', 'ROAD CLOSED (MAYBE)', 'DIVERSION →']); S.objs.push(o); }
     function coinsRow(z, lane, n) { for (let i = 0; i < n; i++) S.objs.push({ t: 'coin', lane, z: z + i * 1.4, y: .35 }); }
     function coinsArc(z, lane, t) { for (let i = 0; i < 7; i++) { const k = (i - 3) / 3; S.objs.push({ t: 'coin', lane, z: z + k * 3, y: t === 'banner' ? .2 : .4 + (1 - k * k) * .9 }); } }
 
@@ -7709,6 +7767,57 @@ K.apps.register({
         }
         case 'pothole': { const a1 = P(x - .5, .005, z), a2 = P(x + .5, .005, z + 1.1); ctx.fillStyle = fade('#2a2622'); ctx.beginPath(); ctx.ellipse((a1.x + a2.x) / 2, (a1.y + a2.y) / 2, Math.abs(a2.x - a1.x) * .6, Math.abs(a1.y - a2.y) * .5, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(120,170,220,.45)'; ctx.beginPath(); ctx.ellipse((a1.x + a2.x) / 2, (a1.y + a2.y) / 2 + 2, Math.abs(a2.x - a1.x) * .4, Math.abs(a1.y - a2.y) * .3, 0, 0, 7); ctx.fill(); break; }
         case 'banana': { const q = P(x, .03, z + .2); const r = q.s * .16; ctx.translate(q.x, q.y); ctx.fillStyle = fade('#facc15'); ctx.strokeStyle = fade('#a16207'); ctx.lineWidth = Math.max(1, r * .1); [-.9, 0, .9].forEach(a => { ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0, -r * .5, r * .28, r * .7, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }); break; }
+        case 'dadi': {
+          shadow(x, z + .2, .8); const base = P(x, 0, z + .2); const k = s; const step = Math.sin(S.time * 7 + z) * .06; ctx.translate(base.x, base.y);
+          ctx.strokeStyle = fade('#7c4a1c'); ctx.lineWidth = k * .035; ctx.beginPath(); ctx.moveTo(k * .28, 0); ctx.lineTo(k * .22 + step * k, -k * .62); ctx.stroke();
+          ctx.save(); ctx.rotate(.12);
+          ctx.fillStyle = fade('#f8fafc'); ctx.beginPath(); ctx.moveTo(-k * .28, 0); ctx.lineTo(k * .26, 0); ctx.lineTo(k * .18, -k * .7); ctx.lineTo(-k * .2, -k * .72); ctx.fill();
+          ctx.strokeStyle = fade('#2563eb'); ctx.lineWidth = k * .04; ctx.beginPath(); ctx.moveTo(-k * .27, -k * .05); ctx.lineTo(k * .25, -k * .05); ctx.moveTo(-k * .2, -k * .7); ctx.lineTo(k * .22, -k * .22); ctx.stroke();
+          ctx.fillStyle = fade('#d4a27f'); ctx.beginPath(); ctx.arc(0, -k * .82, k * .13, 0, 7); ctx.fill();
+          ctx.fillStyle = fade('#e5e7eb'); ctx.beginPath(); ctx.arc(0, -k * .86, k * .13, Math.PI, 0); ctx.fill(); ctx.beginPath(); ctx.arc(0, -k * .98, k * .065, 0, 7); ctx.fill();
+          ctx.strokeStyle = '#111'; ctx.lineWidth = Math.max(1, k * .018); ctx.beginPath(); ctx.arc(-k * .05, -k * .8, k * .04, 0, 7); ctx.arc(k * .06, -k * .8, k * .04, 0, 7); ctx.stroke();
+          ctx.strokeStyle = fade('#d4a27f'); ctx.lineWidth = k * .05; ctx.beginPath(); ctx.moveTo(k * .12, -k * .55); ctx.lineTo(k * .26 + step * k, -k * .6); ctx.stroke();
+          ctx.restore(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (f < .6) bubble(base.x, base.y - k * 1.15, o.say, s); break;
+        }
+        case 'chappal': {
+          const q = P(x, .95, z); const r = q.s * .2; if (z > 18 && z < 48) { const top = P(x, 2.2, z); ctx.fillStyle = 'rgba(239,68,68,.9)'; ctx.font = `900 ${Math.max(10, top.s * .35)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.fillText('!', top.x, top.y); }
+          ctx.globalAlpha = .25; for (let t = 1; t <= 3; t++) { const tq = P(x, .95, z + t * .5); ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.ellipse(tq.x, tq.y, r * (1 - t * .2), r * .5 * (1 - t * .2), 0, 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+          ctx.translate(q.x, q.y); ctx.rotate(S.time * 14 + o.spin);
+          ctx.fillStyle = '#2563eb'; ctx.beginPath(); ctx.ellipse(0, 0, r * .55, r, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#e0e7ff'; ctx.beginPath(); ctx.ellipse(0, 0, r * .42, r * .86, 0, 0, 7); ctx.fill();
+          ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = r * .16; ctx.beginPath(); ctx.moveTo(0, -r * .55); ctx.lineTo(-r * .38, r * .05); ctx.moveTo(0, -r * .55); ctx.lineTo(r * .38, r * .05); ctx.stroke();
+          ctx.setTransform(1, 0, 0, 1, 0, 0); if (f < .45 && z > 4) { ctx.font = `800 ${Math.max(9, q.s * .1)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 3; ctx.strokeText('MUMMY’S CHAPPAL', q.x, q.y - r * 1.6); ctx.fillText('MUMMY’S CHAPPAL', q.x, q.y - r * 1.6); }
+          break;
+        }
+        case 'baraat': {
+          shadow(x, z + .5, 1.3); const k = s; const kurtas = ['#f59e0b', '#ec4899', '#10b981'];
+          [-.28, .28].forEach((dx, n) => {
+            const b = P(x + dx, 0, z + .3 + n * .2); const ph = S.time * 9 + n * 2 + o.lane * 3; ctx.save(); ctx.translate(b.x, b.y - Math.abs(Math.sin(ph)) * k * .06); const kk = b.s;
+            ctx.fillStyle = '#f8fafc'; ctx.fillRect(-kk * .12, -kk * .42, kk * .09, kk * .42); ctx.fillRect(kk * .03, -kk * .42, kk * .09, kk * .42);
+            ctx.fillStyle = fade(kurtas[(n + Math.round(o.lane + 1)) % 3]); ctx.beginPath(); ctx.moveTo(-kk * .2, -kk * .38); ctx.lineTo(kk * .2, -kk * .38); ctx.lineTo(kk * .16, -kk * .82); ctx.lineTo(-kk * .16, -kk * .82); ctx.fill();
+            [[-1, 1], [1, -1]].forEach(([sd, sg]) => { ctx.save(); ctx.translate(sd * kk * .16, -kk * .78); ctx.rotate(sd * (-2.4 + Math.sin(ph) * .5 * sg)); ctx.fillStyle = fade(kurtas[(n + 1) % 3]); ctx.fillRect(-kk * .04, 0, kk * .08, kk * .26); ctx.restore(); });
+            ctx.fillStyle = fade('#c68a62'); ctx.beginPath(); ctx.arc(0, -kk * .93, kk * .12, 0, 7); ctx.fill();
+            ctx.fillStyle = fade('#ef4444'); ctx.beginPath(); ctx.ellipse(0, -kk * 1.02, kk * .15, kk * .08, 0, 0, 7); ctx.fill(); ctx.fillStyle = fade('#facc15'); ctx.fillRect(-kk * .02, -kk * 1.12, kk * .04, kk * .1);
+            if (n === 1) { ctx.fillStyle = fade('#92400e'); ctx.beginPath(); ctx.ellipse(kk * .22, -kk * .55, kk * .09, kk * .13, 0, 0, 7); ctx.fill(); ctx.strokeStyle = fade('#fde68a'); ctx.lineWidth = kk * .02; ctx.stroke(); }
+            ctx.restore();
+          });
+          if (o.lane <= 0 && f < .55) { const tp = P(x + .3, 1.5, z); bubble(tp.x, tp.y, o.say, s); }
+          if (f < .7 && Math.sin(S.time * 20) > .5) { const sp = P(x, 1.3, z); ctx.fillStyle = ['#fde047', '#f472b6', '#60a5fa'][Math.floor(S.time * 5) % 3]; ctx.beginPath(); ctx.arc(sp.x + Math.sin(S.time * 13) * s * .4, sp.y, s * .03, 0, 7); ctx.fill(); }
+          break;
+        }
+        case 'aat': {
+          shadow(x, z + .2, .8); const base = P(x, 0, z + .2); const k = s; const ph = S.time * 6;
+          ctx.fillStyle = 'rgba(255,255,240,.35)'; ctx.beginPath(); ctx.arc(base.x + k * .3, base.y - k * 1.0, k * .22, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = k * .04; ctx.beginPath(); ctx.arc(base.x + k * .3, base.y - k * 1.0, k * .2, 0, 7); ctx.stroke();
+          ctx.translate(base.x, base.y);
+          ctx.fillStyle = fade('#1f2937'); ctx.fillRect(-k * .12, -k * .44, k * .1, k * .44); ctx.fillRect(k * .02, -k * .44, k * .1, k * .44);
+          ctx.fillStyle = fade('#facc15'); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-k * .18, -k * .82, k * .36, k * .4, k * .06) : ctx.rect(-k * .18, -k * .82, k * .36, k * .4); ctx.fill();
+          ctx.fillStyle = '#111'; ctx.font = `900 ${k * .07}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.fillText('AAT', 0, -k * .6);
+          ctx.save(); ctx.translate(k * .17, -k * .78); ctx.rotate(-1.9 + Math.sin(ph) * .1); ctx.fillStyle = fade('#facc15'); ctx.fillRect(-k * .04, 0, k * .08, k * .26); ctx.fillStyle = '#111827'; ctx.fillRect(-k * .06, k * .24, k * .12, k * .07); ctx.restore();
+          ctx.fillStyle = fade('#c68a62'); ctx.beginPath(); ctx.arc(0, -k * .95, k * .14, 0, 7); ctx.fill();
+          ctx.fillStyle = '#111'; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * k * .05 - k * .03, -k * 1.04); ctx.lineTo(i * k * .05, -k * 1.17); ctx.lineTo(i * k * .05 + k * .03, -k * 1.04); ctx.fill(); }
+          ctx.fillRect(-k * .12, -k * .99, k * .1, k * .045); ctx.fillRect(k * .02, -k * .99, k * .1, k * .045); ctx.fillRect(-k * .03, -k * .98, k * .06, k * .015);
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, -k * .9, k * .06, 0, Math.PI); ctx.fill();
+          ctx.setTransform(1, 0, 0, 1, 0, 0); if (f < .6) bubble(base.x, base.y - k * 1.35, o.say, s); break;
+        }
       }
       ctx.restore();
     }
@@ -7730,7 +7839,7 @@ K.apps.register({
       // torso
       ctx.fillStyle = pants; ctx.fillRect(-k * .15, -k * .5, k * .3, k * .1);
       ctx.fillStyle = shirt; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-k * .17, -k * .82, k * .34, k * .36, k * .06) : ctx.rect(-k * .17, -k * .82, k * .34, k * .36); ctx.fill();
-      if (jersey) { ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.textAlign = 'center'; ctx.font = `800 ${k * .052}px system-ui,sans-serif`; ctx.fillText('KARAN', 0, -k * .715, k * .28); ctx.font = `900 ${k * .12}px system-ui,sans-serif`; ctx.fillText('07', 0, -k * .565, k * .26); }
+      if (jersey) { ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.textAlign = 'center'; ctx.font = `800 ${k * .052}px system-ui,sans-serif`; ctx.fillText('KARAN', 0, -k * .715, k * .28); ctx.font = `900 ${k * .12}px system-ui,sans-serif`; ctx.fillText('69', 0, -k * .565, k * .26); }
       // arms
       [[-1, -sw], [1, sw]].forEach(([side, a]) => { ctx.save(); ctx.translate(side * k * .17, -k * .78); ctx.rotate(a * .7 + side * .15); ctx.fillStyle = shirt; ctx.fillRect(-k * .045, 0, k * .09, k * .14); ctx.fillStyle = skin; ctx.fillRect(-k * .04, k * .13, k * .08, k * .14); ctx.restore(); });
       // head
@@ -7773,7 +7882,7 @@ K.apps.register({
       try {
         ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const t = ac.currentTime; const o = ac.createOscillator(), g = ac.createGain(); o.connect(g).connect(ac.destination);
         const set = (type, f0, f1, dur, vol) => { o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(vol * v, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.start(t); o.stop(t + dur + .02); };
-        ({ coin: () => set('square', 988, 1480, .09, .06), jump: () => set('triangle', 300, 620, .18, .12), slide: () => set('sawtooth', 220, 110, .2, .05), hit: () => set('sawtooth', 180, 40, .35, .25), power: () => set('triangle', 440, 1760, .45, .14), lane: () => set('sine', 500, 420, .06, .05), over: () => set('triangle', 440, 110, .9, .2) })[type]();
+        ({ coin: () => set('square', 988, 1480, .09, .06), jump: () => set('triangle', 300, 620, .18, .12), slide: () => set('sawtooth', 220, 110, .2, .05), hit: () => set('sawtooth', 180, 40, .35, .25), power: () => set('triangle', 440, 1760, .45, .14), lane: () => set('sine', 500, 420, .06, .05), aat: () => set('square', 330, 990, .22, .08), drum: () => set('sawtooth', 90, 35, .5, .35), sad: () => set('triangle', 392, 196, 1.6, .12), over: () => set('triangle', 440, 110, .9, .2) })[type]();
       } catch (e) { }
     }
     let muted = localStorage.getItem('kos.kr.mute') === '1';
@@ -7788,10 +7897,49 @@ K.apps.register({
     }
     let lineT = 0, lineText = '';
     function toastLine(t) { lineText = t; lineT = 1.4; }
+    /* ---------- Aat: the friend nobody invited ---------- */
+    const AAT_FACE = `<svg viewBox="0 0 120 130" width="100%" height="100%"><defs><radialGradient id="aatg" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e0a57a"/><stop offset="1" stop-color="#b77a52"/></radialGradient></defs>
+      <path d="M22 128c4-22 18-32 38-32s34 10 38 32z" fill="#facc15"/><text x="60" y="122" font-size="13" font-weight="900" text-anchor="middle" fill="#1f2937" font-family="system-ui,sans-serif">AAT</text>
+      <circle cx="17" cy="64" r="9" fill="#b77a52"/><circle cx="103" cy="64" r="9" fill="#b77a52"/><ellipse cx="60" cy="62" rx="42" ry="46" fill="url(#aatg)"/>
+      <path d="M20 46l6-24 8 14 6-20 8 16 7-22 6 20 8-18 6 18 9-14 4 22c-14-8-30-11-44-11s-26 3-34 9z" fill="#1c1917"/>
+      <path d="M26 50c6-4 14-5 22-2M72 48c8-3 16-2 22 2" stroke="#1c1917" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="55" width="32" height="18" rx="7" fill="#0b0b0f"/><rect x="66" y="55" width="32" height="18" rx="7" fill="#0b0b0f"/><path d="M54 61h12" stroke="#0b0b0f" stroke-width="4"/><path d="M27 59l8 0M71 59l8 0" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 82c8 18 48 18 56 0z" fill="#7f1d1d"/><path d="M35 83h50l-3 6H38z" fill="#fff"/><path d="M48 95c4 4 20 4 24 0" fill="#fb7185"/></svg>`;
+    const AAT = {
+      photobomb: ['BHAI EK SELFIE!', 'Bhai party kab de raha hai?', 'Bhai kya kar raha hai? Main bhi aau?', 'Bhai notes bhej de kal ke', 'Bhai Wi-Fi password kya hai?', 'Bhai tera crush wahi hai na?'],
+      ulta: ['Bhai controls ulte kar diye hehe', 'Left is right now. Bhai trust me.', 'Prank tha bhai, prank!'],
+      chor: ['Bhai 5 karanji le raha hu, kal lauta dunga', 'Bhai udhaar. Pakka wapas karunga.', 'Bhai mummy ne mangwaye hain']
+    };
+    let aatActive = null, aatHideT = 0;
+    function aatTick(dt) {
+      if (aatActive) { aatHideT -= dt; if (aatHideT <= 0) aatHide(); return; }
+      S.aatT -= dt; if (S.aatT > 0 || S.dist < 120) return;
+      const r = Math.random(); const type = r < .42 ? 'photobomb' : r < .72 ? 'ulta' : 'chor';
+      if (type === 'chor' && S.coins < 3) return aatPop('photobomb');
+      aatPop(type);
+    }
+    function aatPop(type) {
+      const side = pick(['l', 'r', 'b']); aatActive = type; aatHideT = type === 'photobomb' ? 3.2 : 2.6;
+      let line = pick(AAT[type]);
+      if (type === 'ulta') S.ulta = 4.5;
+      if (type === 'chor') { const n = Math.min(5, S.coins); S.coins -= n; S.score = Math.max(0, S.score - n * 10); line = line.replace('5', String(n)); }
+      aatEl.className = 'kr-aat show ' + side + ' ' + type; aatEl.innerHTML = '';
+      aatEl.append(K.h('div.kr-aat-face', { html: AAT_FACE }), K.h('div.kr-aat-say', line), type === 'chor' ? K.h('div.kr-aat-tag', '−karanjis') : type === 'ulta' ? K.h('div.kr-aat-tag', 'controls reversed') : null);
+      sfx(type === 'chor' ? 'hit' : 'aat');
+    }
+    function aatHide(shoo) {
+      if (!aatActive) return; aatActive = null; aatEl.classList.add('bye'); setTimeout(() => { aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; }, 380);
+      S.aatT = Math.max(7, 16 - (S.lvl || 0) * 1.5) + Math.random() * 8;
+      if (shoo) { S.score += 25; toastLine(pick(['Aat shooed. He’ll be back. He always comes back.', '+25 for getting rid of Aat. Temporarily.', 'Bye Aat. Nobody will miss you.'])); }
+    }
+    aatEl.addEventListener('pointerdown', e => { e.stopPropagation(); if (state === 'play') aatHide(true); });
+
     function update(dt) {
       S.time += dt; S.fanPhase += dt * 14;
-      const target = Math.min(24, 9.5 + S.dist / 95) * (S.chai > 0 ? 1.45 : 1);
-      S.speed += (target - S.speed) * Math.min(1, dt * .8);
+      const base = Math.min(32, 9 + S.time * .19 + S.dist * .0035); const target = base * (S.chai > 0 ? 1.4 : 1) * (S.stumbleT > 0 ? .85 : 1);
+      S.speed += (target - S.speed) * Math.min(1, dt * 1.2);
+      const lvl = Math.floor(S.time / 20); if (lvl > (S.lvl || 0)) { S.lvl = lvl; toastLine(pick(['Speed up! ', 'Faster! ', 'Gear ' + (lvl + 1) + '! ']) + pick(['The Fan Club brought scooties.', 'Legs: on fire.', 'Even Milkha would be proud.', 'Cardio level: shaadi season.'])); sfx('power'); }
+      S.ulta = Math.max(0, (S.ulta || 0) - dt); aatTick(dt);
       const dz = S.speed * dt; S.dist += dz; S.score += dz * S.mult;
       S.x += (S.lane * LANE - S.x) * Math.min(1, dt * 14);
       if (S.y > 0 || S.vy > 0) { S.vy -= 15 * dt; S.y = Math.max(0, S.y + S.vy * dt); if (S.y === 0) { S.vy = 0; burst(P(S.x, 0, 0).x, P(S.x, 0, 0).y, 'rgba(160,130,100,.8)', 6, 80); } }
@@ -7804,7 +7952,8 @@ K.apps.register({
       // objects
       const pH = S.slide > 0 ? .45 : 1.05;
       for (const o of S.objs) {
-        o.z -= dz;
+        const pz = o.z; o.z -= dz + (o.vz || 0) * dt;
+        if (o.vx) { o.lane += o.vx * dt; if (o.lane > 1 || o.lane < -1) { o.vx *= -1; o.lane = K.clamp(o.lane, -1, 1); } }
         if (o.t === 'coin' && !o.got) {
           if (S.magnet > 0 && o.z < 9 && o.z > -.5) { o.lane += (S.x / LANE - o.lane) * Math.min(1, dt * 8); o.z -= dz * 1.5; o.y += (S.y + .5 - o.y) * dt * 6; }
           if (Math.abs(o.z) < .5 && Math.abs(o.lane * LANE - S.x) < .55 && Math.abs(o.y - (S.y + .45)) < .7) { o.got = true; S.coins++; S.score += 10 * S.mult; sfx('coin'); const sp = P(o.lane * LANE, o.y, Math.max(.1, o.z)); burst(sp.x, sp.y, '#fbbf24', 6, 90); }
@@ -7812,7 +7961,7 @@ K.apps.register({
         }
         if (o.power) { if (!o.got && Math.abs(o.z) < .6 && Math.abs(o.lane * LANE - S.x) < .6 && S.y < 1.2) { o.got = true; sfx('power'); if (o.t === 'chai') { S.chai = 5.5; toastLine('CHAI RUSH! Unstoppable.'); } else { S.magnet = 9; toastLine('Headphones on. Karanjis incoming.'); } S.mult = Math.min(5, S.mult + 1); } continue; }
         if (o.smashed || o.hitOnce) continue;
-        if (o.z < .35 && o.z + o.d > -.35) {
+        if (o.z < .35 && pz + o.d > -.35) {
           const ox = o.lane * LANE; const overlapX = Math.abs(ox - S.x) < (o.w / 2 + .18);
           if (!overlapX) continue;
           if (o.kind === 'low') { if (S.y < o.h - .05 + (o.t === 'pothole' ? .15 : 0)) { S.cause = o.t; hit(o, false); } }
@@ -7827,17 +7976,42 @@ K.apps.register({
       S.shake = Math.max(0, S.shake - dt * 30);
       if (Math.floor(S.dist / 500) > (S._m || 0)) { S._m = Math.floor(S.dist / 500); S.mult = Math.min(5, S.mult + 1); toastLine(pick(['Still single. Still running.', 'The Fan Club is gaining.', 'Speed: Delhi Metro at rush hour.', 'Cardio level: legendary.'])); }
     }
+    let cineTimers = [];
+    const later = (ms, fn) => cineTimers.push(setTimeout(fn, ms));
+    function clearCine() { cineTimers.forEach(clearTimeout); cineTimers = []; cine.className = 'kr-cine'; cine.innerHTML = ''; cv.style.filter = ''; }
     function caught(t) {
-      state = 'over'; S.cause = t; sfx('over'); S.danger = 1; S.flash = .8;
+      state = 'over'; S.cause = t; aatHide(); sfx('drum'); S.danger = 1; S.flash = .8;
       bank += S.coins; try { localStorage.setItem('kos.kr.bank.' + K.session.user.name, bank); } catch (e) { }
       const score = Math.floor(S.score); const nb = K.best.set('runaway', score); best = K.best.get('runaway');
-      setTimeout(() => {
+      const showCard = () => {
+        clearCine(); cv.style.filter = 'grayscale(.85) brightness(.85)';
         over.className = 'kr-over show'; over.innerHTML = '';
         over.append(K.h('div.kr-card', K.h('div.kr-flashtxt', 'CAUGHT!'), K.h('p.kr-cause', pick(CAUSE[t] || CAUSE.stumble)),
           K.h('div.kr-stats', stat('Score', score.toLocaleString()), stat('Karanjis', String(S.coins)), stat('Distance', Math.floor(S.dist) + ' m')),
           nb ? K.h('div.kr-best', 'New personal best. The Fan Club is impressed. Obviously.') : K.h('div.dim', { style: { fontSize: '12px' } }, 'Best: ' + best.toLocaleString() + ' · Karanji bank: ' + bank.toLocaleString()),
           K.h('div.row', { style: { justifyContent: 'center', marginTop: '8px' } }, K.h('button.btn.primary.kr-go', { onclick: start }, 'Run again'), K.h('button.btn', { onclick: menu }, 'Menu'))));
-      }, 650);
+      };
+      // act 1: selfie flashes + the slam
+      cine.className = 'kr-cine show'; cine.innerHTML = '';
+      const hearts = K.h('div.kr-hearts'); for (let i = 0; i < 16; i++) hearts.append(K.h('i', { style: { left: (5 + Math.random() * 90) + '%', animationDelay: (Math.random() * 1.6) + 's', transform: `scale(${.6 + Math.random() * .9})` } }));
+      const slam = K.h('div.kr-slam', K.h('span.s1', 'BHAI JI'), K.h('span.s2', 'FAS GAYE'), K.h('span.s3', 'BAWAN KE CHAKKAR ME'));
+      cine.append(K.h('div.kr-snaps'), hearts, slam, K.h('div.kr-skip', 'Click to skip'));
+      [0, 140, 300, 520, 700].forEach(ms => later(ms, () => { const f = K.h('div.kr-snap'); cine.querySelector('.kr-snaps').append(f); setTimeout(() => f.remove(), 260); }));
+      later(250, () => { slam.classList.add('in1'); sfx('drum'); S.shake = 14; });
+      later(750, () => { slam.classList.add('in2'); sfx('drum'); S.shake = 14; });
+      later(1250, () => { slam.classList.add('in3'); sfx('drum'); S.shake = 22; });
+      // act 2: years later...
+      later(3100, () => {
+        cine.classList.add('sad'); cv.style.filter = 'grayscale(1) contrast(.95) brightness(.7) blur(1px)'; sfx('sad'); setTimeout(() => sfx('sad'), 900);
+        cine.innerHTML = ''; const rain = K.h('div.kr-rain'); for (let i = 0; i < 70; i++) rain.append(K.h('i', { style: { left: Math.random() * 100 + '%', animationDelay: Math.random() * 1.2 + 's', animationDuration: (.5 + Math.random() * .4) + 's' } }));
+        const line = K.h('div.kr-type'); const sub = K.h('div.kr-typesub');
+        cine.append(rain, K.h('div.kr-letterbox.t'), K.h('div.kr-letterbox.b'), K.h('div.kr-later', 'Some years later…'), line, sub, K.h('div.kr-skip', 'Click to skip'));
+        const text = 'Karan was never seen happy afterwards.'; let n = 0;
+        const typer = setInterval(() => { if (!line.isConnected) return clearInterval(typer); line.textContent = text.slice(0, ++n); if (n >= text.length) { clearInterval(typer); sub.textContent = pick(['(Based on a true story.)', '(He still runs. Mostly to the fridge.)', '(The Fan Club has 2,000 photos of him crying.)', '(Dadi got her pota-poti, though.)']); sub.classList.add('in'); } }, 55);
+        cineTimers.push(typer);
+      });
+      later(7400, showCard);
+      cine.onclick = () => { if (state === 'over' && cine.classList.contains('show')) showCard(); };
     }
     const stat = (l, v) => K.h('div', K.h('b', v), K.h('span', l));
 
@@ -7859,9 +8033,9 @@ K.apps.register({
     }
     function drawHud() {
       const dangerPct = Math.round(S.danger * 100);
-      hud.innerHTML = `<div class="kr-l"><div class="kr-score">${Math.floor(S.score).toLocaleString()}</div><div class="kr-sub"><span class="kr-coin"></span>${S.coins} <span class="kr-x">×${S.mult}</span></div></div>
+      hud.innerHTML = `<div class="kr-l"><div class="kr-score">${Math.floor(S.score).toLocaleString()}</div><div class="kr-sub"><span class="kr-coin"></span>${S.coins} <span class="kr-x">×${S.mult}</span></div><div class="kr-spd"><i style="width:${Math.min(100, (S.speed - 9) / 23 * 100)}%"></i><span>${Math.round(S.speed * 4)} km/h</span></div></div>
         <div class="kr-c">${lineT > 0 ? `<div class="kr-line" style="opacity:${Math.min(1, lineT * 2)}">${K.esc(lineText)}</div>` : ''}</div>
-        <div class="kr-r"><div class="kr-danger" title="Fan Club proximity"><span>Fan Club</span><i style="width:${dangerPct}%"></i></div>${S.chai > 0 ? `<div class="kr-pw chai"><b>Chai</b><i style="width:${S.chai / 5.5 * 100}%"></i></div>` : ''}${S.magnet > 0 ? `<div class="kr-pw mag"><b>Headphones</b><i style="width:${S.magnet / 9 * 100}%"></i></div>` : ''}</div>`;
+        <div class="kr-r"><div class="kr-danger" title="Fan Club proximity"><span>Fan Club</span><i style="width:${dangerPct}%"></i></div>${S.chai > 0 ? `<div class="kr-pw chai"><b>Chai</b><i style="width:${S.chai / 5.5 * 100}%"></i></div>` : ''}${S.magnet > 0 ? `<div class="kr-pw mag"><b>Headphones</b><i style="width:${S.magnet / 9 * 100}%"></i></div>` : ''}${S.ulta > 0 ? `<div class="kr-pw ulta"><b>Ulta controls (thanks Aat)</b><i style="width:${S.ulta / 4.5 * 100}%"></i></div>` : ''}</div>`;
     }
     function frame(t) {
       raf = requestAnimationFrame(frame); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
@@ -7874,9 +8048,9 @@ K.apps.register({
     }
 
     /* ---------- flow ---------- */
-    function start() { reset(); S.danger = .95; state = 'play'; over.className = 'kr-over'; over.innerHTML = ''; win.body.focus(); toastLine('RUN, KARAN, RUN!'); pauseBtn.style.display = ''; }
+    function start() { clearCine(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); S.danger = .95; state = 'play'; over.className = 'kr-over'; over.innerHTML = ''; win.body.focus(); toastLine('RUN, KARAN, RUN!'); pauseBtn.style.display = ''; }
     function menu() {
-      reset(); state = 'menu'; hud.innerHTML = ''; pauseBtn.style.display = 'none'; over.className = 'kr-over show'; over.innerHTML = '';
+      clearCine(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); state = 'menu'; hud.innerHTML = ''; pauseBtn.style.display = 'none'; over.className = 'kr-over show'; over.innerHTML = '';
       over.append(K.h('div.kr-card.kr-menu', K.h('div.kr-title', 'KARAN', K.h('span', 'RUNAWAY')), K.h('p.kr-tag', 'His Fan Club wants selfies. He wants to live. Dodge cows, autos, aunties and Sharma ji’s achievements.'),
         K.h('div.kr-keys', K.h('span', K.h('span.kbd', '←'), K.h('span.kbd', '→'), ' switch lane'), K.h('span', K.h('span.kbd', '↑'), ' / ', K.h('span.kbd', 'Space'), ' jump'), K.h('span', K.h('span.kbd', '↓'), ' slide'), K.h('span', K.h('span.kbd', 'P'), ' pause'), K.h('span', 'or swipe')),
         K.h('div.kr-legend', K.h('span', K.h('i.lg-coin'), 'Karanji +10'), K.h('span', K.h('i.lg-chai'), 'Chai: smash through'), K.h('span', K.h('i.lg-mag'), 'Headphones: magnet')),
@@ -7889,7 +8063,8 @@ K.apps.register({
     }
     function act(a) {
       if (state !== 'play') return;
-      if (a === 'left' || a === 'right') { const nl = K.clamp(S.lane + (a === 'left' ? -1 : 1), -1, 1); if (nl !== S.lane) { const blocker = S.objs.find(o => !o.power && o.t !== 'coin' && o.kind === 'block' && o.lane === nl && o.z < .4 && o.z + o.d > -.3 && !o.smashed); if (blocker && S.chai <= 0) { S.cause = blocker.t; hit({ t: blocker.t, lane: nl, z: blocker.z }, false); } else { S.prevLane = S.lane; S.lane = nl; sfx('lane'); } } }
+      if ((a === 'left' || a === 'right') && S.ulta > 0) a = a === 'left' ? 'right' : 'left';
+      if (a === 'left' || a === 'right') { const nl = K.clamp(S.lane + (a === 'left' ? -1 : 1), -1, 1); if (nl !== S.lane) { const blocker = S.objs.find(o => !o.power && o.t !== 'coin' && o.kind === 'block' && Math.round(o.lane) === nl && o.z < .4 && o.z + o.d > -.3 && !o.smashed); if (blocker && S.chai <= 0) { S.cause = blocker.t; hit({ t: blocker.t, lane: nl, z: blocker.z }, false); } else { S.prevLane = S.lane; S.lane = nl; sfx('lane'); } } }
       else if (a === 'up') { if (S.y === 0) { S.vy = 5.6; S.slide = 0; sfx('jump'); } }
       else if (a === 'down') { if (S.y > 0) S.vy = -9; S.slide = .7; sfx('slide'); }
     }
@@ -7897,6 +8072,7 @@ K.apps.register({
     win.body.addEventListener('keydown', e => {
       if (keymap[e.key]) { e.preventDefault(); if (!e.repeat) act(keymap[e.key]); return; }
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { e.preventDefault(); togglePause(); }
+      if (state === 'over' && cine.classList.contains('show')) { e.preventDefault(); cine.click(); return; }
       if (e.key === 'Enter' && state !== 'play') { const b = over.querySelector('.kr-go'); b && b.click(); }
     });
     let sw = null; cv.addEventListener('pointerdown', e => { sw = [e.clientX, e.clientY]; win.body.focus(); });
