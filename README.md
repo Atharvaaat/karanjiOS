@@ -34,6 +34,7 @@ Made for Karan's birthday.
 | Karan Settings | appearance, taskbar/dock, windows, users & groups, date & time, sound, default apps, storage, backup & restore |
 | KaranTop (System Monitor) | processes (end task), live CPU / memory / FPS charts |
 | Karangram, Karanify, KaranFlix, KaranCam | gallery and viewer with edits, player with visualizer, video player with playlist, photo + video capture |
+| Karan Runaway | endless runner: escape the Fan Club down a three-lane street, dodging cows, autos, aunties, potholes and Sharma ji's banners; karanjis, chai and headphones power-ups |
 | Need for Karan | pseudo-3D arcade racer with curves, hills, traffic, nitro and engine sound |
 | Karan 2048, KaranSweeper, Karanconda | puzzle classics and snake |
 | KaranPaint | brush, pencil, shapes, fill, spray, text, picker, undo/redo, save to Pictures |
