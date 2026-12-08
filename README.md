@@ -34,9 +34,12 @@ Made for Karan's birthday.
 | Karan Settings | appearance, taskbar/dock, windows, users & groups, date & time, sound, default apps, storage, backup & restore |
 | KaranTop (System Monitor) | processes (end task), live CPU / memory / FPS charts |
 | Karangram, Karanify, KaranFlix, KaranCam | gallery and viewer with edits, player with visualizer, video player with playlist, photo + video capture |
-| Karan Runaway | endless runner: Karan (jersey 69) escapes the Fan Club down a three-lane street that keeps getting faster. Dodge cows, autos, rishta aunties, a dadi demanding pota-poti, flying Mummy's chappals, a dancing baraat and potholes. Aat pops in to photobomb, flip your controls or steal karanjis (tap him to shoo). Getting caught plays a short cinematic: "Bhai ji fas gaye bawan ke chakkar me", and then Karan was never seen happy afterwards |
-| Need for Karan | pseudo-3D arcade racer with curves, hills, traffic, nitro and engine sound |
+| Karan Runaway | endless runner: Karan (jersey 69) escapes the Fan Club down a three-lane street that keeps getting faster. Dodge Mummy (with a rishta photo and Sharma ji's son on loop), rishta aunties, Dadi demanding pota-poti, flying chappals, a dancing baraat and DULHAN WANTED banners. Aat pops in with "2 rupay ki Pepsi" chants, flips your controls or steals karanjis (tap him to shoo). Getting caught plays "Bhaiya ji fas gaye ladki ke chakkar me", then a black screen: Karan was never seen happy afterwards |
+| Need for Karan | pseudo-3D arcade racer with curves, hills, traffic, nitro and engine sound, plus a police pursuit: heat stars, sirens, a rear-view mirror, roadblocks, a helicopter, and BUSTED if the cops close the gap. NFS-style main menu with a Most Wanted mode |
+| Super Kario | side-scrolling platformer: Kario uncle stomps meetings and bugs, bumps ? blocks for karanjis and lab potions, dodges managers popping out of pipes ("Quick call?"), and slides down the APPRAISAL flag. Three generated stages per world, NES-style title screen |
 | Karan 2048, KaranSweeper, Karanconda | puzzle classics and snake |
+
+Every game opens with its own spoof studio intro (Karanji Arts, Karantendo, Kilo Games), a short loading screen with tips, then a title screen styled after the game it parodies. Click or press any key to skip.
 | KaranPaint | brush, pencil, shapes, fill, spray, text, picker, undo/redo, save to Pictures |
 | Karan Keep | sticky notes with colors, pins, search, export |
 | KaranCalc, KaranClock | standard/scientific; world clock, alarms, stopwatch, timer |
