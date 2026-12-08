@@ -1463,36 +1463,70 @@ html.stage-on #desk-icons { opacity: 0; pointer-events: none; transition: opacit
 @keyframes nfs-art { from { opacity: 0; transform: translateX(60px) scale(.95); } }
 @media (max-width: 640px) { .nfs-ttl { grid-template-columns: 1fr; } .nfs-right { display: none; } }
 
+
+.ko-plate { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 22px 12px; border-radius: 10px; background: rgba(10,20,60,.62); border: 3px solid #fff; box-shadow: 0 0 0 3px #000; }
+.ko-opt { font-size: 13px; }
+
 /* ============ Karan Runaway: runner-style title screen ============ */
-.kr-over.krt { flex-direction: column; justify-content: flex-start; gap: 0; padding: 12px 14px 16px; background: linear-gradient(180deg, rgba(20,10,40,.15), rgba(20,10,40,.05) 40%, rgba(20,10,40,.5)); cursor: pointer; }
+.kr-over.krt { display: none; }
+.kr-over.krt.show { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; justify-items: center; align-items: center; row-gap: 6px; padding: 12px 14px 30px; background: linear-gradient(180deg, rgba(20,10,40,.2), rgba(20,10,40,.05) 35%, rgba(20,10,40,.6)); cursor: pointer; }
 .krt-top { width: 100%; display: flex; gap: 8px; justify-content: flex-end; }
-.krt-pill { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(10,30,60,.55); border: 2px solid rgba(255,255,255,.75); color: #fff; font: 400 15px "Bangers", Impact, system-ui, sans-serif; letter-spacing: 1px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+.krt-pill { all: unset; display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: rgba(10,30,60,.6); border: 2px solid rgba(255,255,255,.75); color: #fff; font: 400 15px "Bangers", Impact, system-ui, sans-serif; letter-spacing: 1px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .krt-pill b { font-weight: 400; color: #ffd23f; }
-.krt-pill.coin { background: rgba(120,70,0,.55); }
+.krt-pill.coin { background: rgba(120,70,0,.6); }
 .krt-pill.snd { cursor: pointer; font-size: 13px; }
-.krt-logo { flex: 1; min-height: 0; display: grid; place-items: center; width: 100%; }
-.krt-logo img { height: min(100%, 360px); max-width: 82%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 4px solid #fff; box-shadow: 0 8px 0 #e2366c, 0 18px 40px rgba(0,0,0,.35); animation: krt-in .7s cubic-bezier(.3,1.5,.5,1) both, krt-bob 3s 1s ease-in-out infinite; }
+.krt-logo { width: 100%; height: 100%; min-height: 0; display: grid; place-items: center; container-type: size; }
+.krt-logo img { width: min(100cqh, 100cqw, 360px); height: min(100cqh, 100cqw, 360px); object-fit: cover; border-radius: 20px; border: 4px solid #fff; box-sizing: border-box; box-shadow: 0 7px 0 #e2366c, 0 16px 36px rgba(0,0,0,.35); animation: krt-in .7s cubic-bezier(.3,1.5,.5,1) both, krt-bob 3s 1s ease-in-out infinite; pointer-events: none; }
 @keyframes krt-in { from { transform: scale(.4) rotate(-8deg); opacity: 0; } }
-@keyframes krt-bob { 50% { transform: translateY(-6px) rotate(-1.2deg); } }
-.krt-tap { all: unset; cursor: pointer; margin-top: 12px; font: 400 clamp(30px, 5.4vw, 48px)/1 "Bangers", Impact, system-ui, sans-serif; letter-spacing: 3px; color: #fff; text-shadow: 0 4px 0 #e2366c, 0 0 24px rgba(255,210,63,.6); animation: krt-pulse 1.1s ease-in-out infinite; }
-@keyframes krt-pulse { 50% { transform: scale(1.08); } }
-.krt-note { height: 20px; margin-top: 6px; font: 600 13px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); opacity: 0; }
+@keyframes krt-bob { 50% { transform: translateY(-5px) rotate(-1deg); } }
+.krt-tap { all: unset; cursor: pointer; padding-top: 4px; font: 400 clamp(28px, 5vw, 46px)/1 "Bangers", Impact, system-ui, sans-serif; letter-spacing: 3px; color: #fff; text-shadow: 0 4px 0 #e2366c, 0 0 22px rgba(255,210,63,.55); animation: krt-pulse 1.1s ease-in-out infinite; }
+@keyframes krt-pulse { 50% { transform: scale(1.07); } }
+.krt-note { height: 20px; font: 600 13px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); opacity: 0; text-align: center; }
 .krt-note.in { animation: krt-note 2.6s ease both; }
 @keyframes krt-note { 10%, 80% { opacity: 1; transform: none; } from { opacity: 0; transform: translateY(6px); } to { opacity: 0; } }
-.krt-btns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
-.krt-btn { all: unset; cursor: pointer; min-width: 84px; text-align: center; padding: 8px 14px 7px; border-radius: 12px; background: linear-gradient(180deg, #41c7ff, #1e88e5); border: 2px solid #fff; box-shadow: 0 4px 0 #0d4f8c; color: #fff; font: 400 18px "Bangers", Impact, system-ui, sans-serif; letter-spacing: 1.5px; transition: transform .1s; }
+.krt-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.krt-btn { all: unset; cursor: pointer; min-width: 80px; text-align: center; padding: 8px 14px 7px; border-radius: 12px; background: linear-gradient(180deg, #41c7ff, #1e88e5); border: 2px solid #fff; box-shadow: 0 4px 0 #0d4f8c; color: #fff; font: 400 18px "Bangers", Impact, system-ui, sans-serif; letter-spacing: 1.5px; transition: transform .1s; }
 .krt-btn:nth-child(2) { background: linear-gradient(180deg, #7ee35c, #2fa84f); box-shadow: 0 4px 0 #1b6a30; }
 .krt-btn:nth-child(3) { background: linear-gradient(180deg, #ffb54a, #f2711c); box-shadow: 0 4px 0 #9a4108; }
 .krt-btn:nth-child(4) { background: linear-gradient(180deg, #ff7aa8, #e2366c); box-shadow: 0 4px 0 #8f1640; }
-.krt-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.3); }
-.krt-help { display: none; margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: rgba(10,10,25,.72); color: #fff; max-width: 560px; text-align: center; cursor: default; }
-.krt-help.open { display: block; animation: fadein .25s; }
-.krt-help .kr-keys { color: #e5e7eb; }
-.krt-dodge { font-size: 12px; opacity: .85; margin-top: 6px; }
-.ko-plate { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 22px 12px; border-radius: 10px; background: rgba(10,20,60,.62); border: 3px solid #fff; box-shadow: 0 0 0 3px #000; }
-.ko-opt { font-size: 13px; }
-.kr-over.krt { padding-bottom: 34px; }
-.krt-logo img { height: min(100%, 340px); }
+.krt-btn:hover { filter: brightness(1.08); } .krt-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.3); }
+@media (max-height: 460px) { .krt-btn { padding: 5px 10px 4px; font-size: 15px; } .krt-tap { font-size: 26px; } }
+
+/* sheets (Me / How to play) */
+.krs { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 16px; background: rgba(10,6,24,.55); backdrop-filter: blur(6px); cursor: default; animation: fadein .2s; }
+.krs.out { animation: krs-out .22s ease forwards; }
+@keyframes krs-out { to { opacity: 0; } }
+.krs-card { position: relative; width: min(640px, 100%); max-height: 100%; overflow: auto; padding: 22px 24px 20px; border-radius: 22px; color: #f4f4f8; background: linear-gradient(180deg, #2a1846, #1a1030); border: 2px solid rgba(255,255,255,.18); box-shadow: 0 8px 0 #e2366c, 0 24px 60px rgba(0,0,0,.5); animation: krs-in .35s cubic-bezier(.3,1.4,.5,1); font: 500 13px/1.45 system-ui, sans-serif; }
+@keyframes krs-in { from { transform: translateY(24px) scale(.95); opacity: 0; } }
+.krs-x { all: unset; cursor: pointer; position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; }
+.krs-x:hover { background: rgba(255,255,255,.2); }
+.krs-title { font: 400 30px/1 "Bangers", Impact, sans-serif; letter-spacing: 2px; color: #ffd23f; text-shadow: 0 3px 0 #e2366c; }
+.krs-lead { margin: 8px 40px 14px 0; color: #cfc8e6; }
+.krs-cols { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px 22px; }
+.krs-cols section { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.krs-cols h4 { margin: 4px 0 2px; font: 400 17px "Bangers", Impact, sans-serif; letter-spacing: 1.5px; color: #7fd8ff; }
+.krs-cols h4 + * { margin-top: 0; }
+.krs-cols section h4:not(:first-child) { margin-top: 10px; }
+.krs-line { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; }
+.krs-keys { display: inline-flex; gap: 4px; }
+.krs-keys .kbd { min-width: 22px; text-align: center; color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); }
+.krs-ob { display: grid; grid-template-columns: 14px minmax(0, auto) 1fr; align-items: center; gap: 8px; }
+.krs-ob i { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.25); display: inline-block; }
+.krs-ob b { font-weight: 700; white-space: nowrap; }
+.krs-ob span { color: #b9b1d6; text-align: right; }
+.krs-card.me { width: min(520px, 100%); }
+.krs-me-head { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; margin: 0 34px 16px 0; }
+.krs-avatar { width: 76px; height: 76px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 4px 0 #e2366c; }
+.krs-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 74% 52%; transform: scale(2.1); transform-origin: 74% 52%; }
+.krs-name { font: 400 30px/1 "Bangers", Impact, sans-serif; letter-spacing: 2px; }
+.krs-tag { color: #b9b1d6; font-size: 12px; margin-top: 2px; }
+.krs-jersey { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 70px; border-radius: 12px 12px 18px 18px; background: linear-gradient(180deg, #ff9f43, #f2711c); color: #fff; font: 400 34px/1 "Bangers", Impact, sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.krs-jersey small { font: 800 9px system-ui, sans-serif; letter-spacing: 1.5px; opacity: .9; }
+.krs-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.krs-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.06); }
+.krs-row span { color: #b9b1d6; } .krs-row b { text-align: right; }
+.krs-quote { margin: 14px 0 0; text-align: center; font-style: italic; color: #ffd23f; }
+@media (max-width: 560px) { .krs-cols, .krs-grid2 { grid-template-columns: 1fr; } .krs-me-head { grid-template-columns: 60px 1fr auto; } .krs-avatar { width: 60px; height: 60px; } }
 
 </style>
 </head>
@@ -4299,7 +4333,7 @@ K.gameBoot = function (host, o) {
   let done = false; const timers = [];
   const finish = () => {
     if (done) return; done = true; timers.forEach(clearTimeout); host.removeEventListener('keydown', onKey, true);
-    root.classList.add('out'); setTimeout(() => root.remove(), 380); o.onDone && o.onDone();
+    root.classList.add('out'); setTimeout(() => root.remove(), 380); try { host.focus({ preventScroll: true }); } catch (e) { } o.onDone && o.onDone();
   };
   const onKey = e => { e.preventDefault(); e.stopImmediatePropagation(); finish(); };
   host.addEventListener('keydown', onKey, true);
@@ -4316,6 +4350,24 @@ K.gameBoot = function (host, o) {
     }, STUDIO.ms));
   } else timers.push(setTimeout(finish, STUDIO.ms));
   return { skip: finish };
+};
+
+/* Keyboard safety net for game windows: if the game window is the active window but keyboard focus
+   has drifted elsewhere (dock click, removed button, menubar…), route keys to the game anyway. */
+K.gameKeys = function (win) {
+  const fwd = e => {
+    if (e.__kfwd || e.altKey || e.metaKey || !K.wm.focused || K.wm.focused() !== win) return;
+    const a = document.activeElement;
+    if (a && win.body.contains(a)) return; // already going to the game
+    if (a && a !== document.body && a.closest && a.closest('input, textarea, select, [contenteditable], .modal-back, .menu, .ctx-menu, #spotlight, .launcher')) return;
+    if (document.querySelector('.modal-back')) return;
+    e.preventDefault(); e.stopPropagation();
+    win.body.focus({ preventScroll: true });
+    const ev = new KeyboardEvent(e.type, { key: e.key, code: e.code, shiftKey: e.shiftKey, ctrlKey: e.ctrlKey, altKey: e.altKey, metaKey: e.metaKey, repeat: e.repeat, bubbles: true, cancelable: true });
+    ev.__kfwd = true; win.body.dispatchEvent(ev);
+  };
+  document.addEventListener('keydown', fwd, true); document.addEventListener('keyup', fwd, true);
+  win.on('close', () => { document.removeEventListener('keydown', fwd, true); document.removeEventListener('keyup', fwd, true); });
 };
 
 /* ============ bash-like shell interpreter ============ */
@@ -7466,7 +7518,7 @@ K.apps.register({
     const segOf = z => segs[Math.floor(z / SEG) % segs.length];
     // ---- state ----
     const MAXS = SEG * 60, ACCEL = MAXS / 5, BRAKE = -MAXS, DECEL = -MAXS / 5, OFF_DECEL = -MAXS / 2, OFF_LIMIT = MAXS / 4, CENTRIFUGAL = .3;
-    let pursuitAt = 0, heat = 0, pursuit = false, copGap = 0, evadeT = 0, heatT = 0, nextPursuit = 6, rbT = 0, roadblocks = [], busted = false, copX = 0, heli = 0;
+    let idleN = 0, pursuitAt = 0, heat = 0, pursuit = false, copGap = 0, evadeT = 0, heatT = 0, nextPursuit = 6, rbT = 0, roadblocks = [], busted = false, copX = 0, heli = 0;
     let pos = 0, speed = 0, px = 0, keys = {}, state = 'boot', time = 0, timeLeft = 0, lap = 0, lapTime = 0, best = K.best.get('racer'), score = 0, nitro = 100, shake = 0, skyOff = 0, hillOff = 0, last = 0, raf, distance = 0;
     // ---- engine sound ----
     let ac = null, osc = null, osc2 = null, gain = null, siren = null, sirenGain = null;
@@ -7617,7 +7669,7 @@ K.apps.register({
       raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
       if (cv.width !== cv.clientWidth * devicePixelRatio) { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; }
       if (state === 'play') { update(dt); flashT -= dt; drawHud(); }
-      else if (state === 'menu' || state === 'boot') { pos = (pos + dt * MAXS * .35) % trackLen; }
+      else if (state === 'menu' || state === 'boot') { pos = (pos + dt * MAXS * .35) % trackLen; if ((idleN = (idleN + 1) % 2)) return; }
       render();
     }
     function start(h0) { build(); pos = 0; speed = 0; px = 0; time = 0; timeLeft = 50; lap = 0; distance = 0; nitro = 100; heat = 0; pursuit = false; copGap = 0; evadeT = 0; heatT = 0; nextPursuit = 6; rbT = 6; roadblocks = []; busted = false; heli = 0; state = 'play'; overlay.className = 'rc-over'; overlay.innerHTML = ''; sound(true); win.body.focus(); flash('Go!'); if (typeof h0 === 'number' && h0 > 0) { startPursuit('Most Wanted. They know your face.'); heat = h0; copGap = 17000; } }
@@ -7631,7 +7683,7 @@ K.apps.register({
     }
     let msel = 0, mopts = [];
     function menu() {
-      state = 'menu'; sound(false); hud.innerHTML = ''; overlay.className = 'rc-over show nfs'; overlay.innerHTML = '';
+      state = 'menu'; sound(false); hud.innerHTML = ''; keys = {}; win.body.focus({ preventScroll: true }); overlay.className = 'rc-over show nfs'; overlay.innerHTML = '';
       const desc = K.h('div.nfs-desc'); const note = K.h('div.nfs-note');
       const OPTS = [
         ['QUICK RACE', 'Beat the clock. Every lap adds time. The cops join in uninvited.', () => start()],
@@ -7659,7 +7711,7 @@ K.apps.register({
     win.racer = { start, menu, state: () => state, get: () => ({ heat, pursuit, copGap, speed, busted }), set: o => { if ('copGap' in o) copGap = o.copGap; if ('heat' in o) heat = o.heat; if ('nextPursuit' in o) nextPursuit = o.nextPursuit; if ('speed' in o) speed = o.speed; if ('timeLeft' in o) timeLeft = o.timeLeft; } };
     win.on('focus', () => setTimeout(() => { if (!win.body.contains(document.activeElement)) win.body.focus({ preventScroll: true }); }, 0));
     build(); raf = requestAnimationFrame(loop); setTimeout(() => win.body.focus({ preventScroll: true }), 60);
-    K.gameBoot(win.body, { studio: 'ka', title: 'NEED FOR KARAN', tips: ['Tuning the horn to “Horn OK Please”…', 'Bribing the traffic police…', 'Installing nitro (it’s Pepsi)…', 'Briefing the helicopter…'], onDone: menu });
+    K.gameKeys(win); K.gameBoot(win.body, { studio: 'ka', title: 'NEED FOR KARAN', tips: ['Tuning the horn to “Horn OK Please”…', 'Bribing the traffic police…', 'Installing nitro (it’s Pepsi)…', 'Briefing the helicopter…'], onDone: menu });
   }
 });
 
@@ -7706,7 +7758,7 @@ K.apps.register({
     win.body.addEventListener('keydown', e => { const d = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right' }[e.key]; if (d) { e.preventDefault(); move(d); } });
     let ts = null; board.addEventListener('pointerdown', e => ts = [e.clientX, e.clientY]); board.addEventListener('pointerup', e => { if (!ts) return; const dx = e.clientX - ts[0], dy = e.clientY - ts[1]; ts = null; if (Math.max(Math.abs(dx), Math.abs(dy)) < 25) return; move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up')); });
     reset();
-    K.gameBoot(win.body, { studio: 'mini', tag: 'Karan 2048: merging tiles, not feelings.' });
+    K.gameKeys(win); K.gameBoot(win.body, { studio: 'mini', tag: 'Karan 2048: merging tiles, not feelings.' });
   }
 });
 
@@ -7750,7 +7802,7 @@ K.apps.register({
     function upd() { mc.textContent = String(M - flags).padStart(3, '0'); tc.textContent = String(Math.min(999, secs)).padStart(3, '0'); }
     win.on('resize', K.debounce(() => cells && render(), 60)); win.on('close', () => clearInterval(timer));
     reset();
-    K.gameBoot(win.body, { studio: 'mini', tag: 'KaranSweeper: one wrong click and it’s over. Like texting your ex.' });
+    K.gameKeys(win); K.gameBoot(win.body, { studio: 'mini', tag: 'KaranSweeper: one wrong click and it’s over. Like texting your ex.' });
   }
 });
 
@@ -7785,7 +7837,7 @@ K.apps.register({
     win.body.addEventListener('keydown', e => { const m = { ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] }[e.key]; if (m) { e.preventDefault(); if (m[0] !== -dir[0] || m[1] !== -dir[1]) nd = m; } if (e.key === 'p' || e.key === ' ') { e.preventDefault(); if (!alive) reset(); else paused = !paused; } });
     win.on('blur', () => { paused = true; }); win.on('close', () => cancelAnimationFrame(raf));
     reset(); paused = true; raf = requestAnimationFrame(loop);
-    K.gameBoot(win.body, { studio: 'mini', tag: 'Karanconda is uncoiling…', onDone: () => { paused = false; win.body.focus({ preventScroll: true }); } });
+    K.gameKeys(win); K.gameBoot(win.body, { studio: 'mini', tag: 'Karanconda is uncoiling…', onDone: () => { paused = false; win.body.focus({ preventScroll: true }); } });
   }
 });
 
@@ -8391,23 +8443,50 @@ K.apps.register({
     }
 
     /* ---------- flow ---------- */
-    function start() { clearCine(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); S.danger = .95; state = 'play'; over.className = 'kr-over'; over.innerHTML = ''; win.body.focus(); toastLine('RUN, KARAN, RUN!'); pauseBtn.style.display = ''; }
+    function start() { closeSheet(); clearCine(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); S.danger = .95; state = 'play'; over.className = 'kr-over'; over.innerHTML = ''; win.body.focus(); toastLine('RUN, KARAN, RUN!'); pauseBtn.style.display = ''; }
+    let sheet = null;
+    function closeSheet() { if (!sheet) return; const el = sheet; sheet = null; el.classList.add('out'); setTimeout(() => el.remove(), 220); win.body.focus({ preventScroll: true }); }
+    function openSheet(cls, ...content) {
+      closeSheet();
+      const card = K.h('div.krs-card.' + cls, K.h('button.krs-x', { title: 'Close (Esc)', onclick: closeSheet, html: '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>' }), ...content);
+      sheet = K.h('div.krs', { onclick: e => { e.stopPropagation(); if (e.target === sheet) closeSheet(); } }, card);
+      over.append(sheet); sfx('lane');
+    }
+    function showMe() {
+      const row = (k, v) => K.h('div.krs-row', K.h('span', k), K.h('b', v));
+      openSheet('me',
+        K.h('div.krs-me-head', K.h('div.krs-avatar', K.h('img', { src: K.coverImg.runaway, alt: '' })), K.h('div', K.h('div.krs-name', 'KARAN'), K.h('div.krs-tag', 'Professional runner. Amateur bachelor.')), K.h('div.krs-jersey', K.h('small', 'JERSEY'), '69')),
+        K.h('div.krs-grid2', row('Age', '60'), row('Status', 'Single (still)'), row('Occupation', 'Running, full-time'), row('Running since', '1990'), row('Rishtas rejected', '1,247'), row('Mummy’s patience', '0%'), row('Knees', '2 (both complaining)'), row('Best run', best.toLocaleString()), row('Karanji bank', bank.toLocaleString()), row('Fan Club', 'Now includes their daughters')),
+        K.h('p.krs-quote', '“Shaadi? Pehle pakad ke toh dikhao.” — Karan, 60'));
+    }
+    function showHelp() {
+      const key = (...k) => K.h('span.krs-keys', ...k.map(x => K.h('span.kbd', x)));
+      const line = (a, b) => K.h('div.krs-line', a, K.h('span', b));
+      const ob = (color, name, act) => K.h('div.krs-ob', K.h('i', { style: { background: color } }), K.h('b', name), K.h('span', act));
+      openSheet('help',
+        K.h('div.krs-title', 'HOW TO PLAY'),
+        K.h('p.krs-lead', 'Run from the Fan Club for as long as you can. The street gets faster every 20 seconds. Three stumbles or one head-on crash and they’ve got you.'),
+        K.h('div.krs-cols',
+          K.h('section', K.h('h4', 'Controls'), line(key('←', '→'), 'Switch lane'), line(key('↑', 'Space'), 'Jump'), line(key('↓'), 'Slide'), line(key('P'), 'Pause'), line(K.h('span.krs-keys', K.h('span.kbd', 'Swipe')), 'Touch screens'),
+            K.h('h4', 'Power-ups'), K.h('div.krs-ob', K.h('i.lg-coin'), K.h('b', 'Karanji'), K.h('span', '+10 points each')), K.h('div.krs-ob', K.h('i.lg-chai'), K.h('b', 'Chai'), K.h('span', 'Smash through anything')), K.h('div.krs-ob', K.h('i.lg-mag'), K.h('b', 'Headphones'), K.h('span', 'Karanji magnet'))),
+          K.h('section', K.h('h4', 'Obstacles'),
+            ob('#15803d', 'Mummy', 'Switch lanes'), ob('#e5e7eb', 'Dadi', 'Switch lanes (she wanders)'), ob('#d946ef', 'Rishta aunty', 'Switch lanes'), ob('#f59e0b', 'Baraat', 'Blocks two lanes'),
+            ob('#2563eb', 'Mummy’s chappal', 'Slide under'), ob('#f97316', 'DULHAN WANTED banner', 'Slide under'), ob('#ef4444', 'Barricade, pothole, banana', 'Jump over'), ob('#facc15', 'Aat', 'Tap him: +25'))));
+    }
     function menu() {
-      clearCine(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); state = 'menu'; hud.innerHTML = ''; pauseBtn.style.display = 'none'; over.className = 'kr-over show krt'; over.innerHTML = '';
+      clearCine(); closeSheet(); aatEl.className = 'kr-aat'; aatEl.innerHTML = ''; aatActive = null; reset(); state = 'menu'; hud.innerHTML = ''; pauseBtn.style.display = 'none'; over.className = 'kr-over show krt'; over.innerHTML = '';
       const note = K.h('div.krt-note');
-      const help = K.h('div.krt-help', K.h('div.kr-keys', K.h('span', K.h('span.kbd', '←'), K.h('span.kbd', '→'), ' switch lane'), K.h('span', K.h('span.kbd', '↑'), ' / ', K.h('span.kbd', 'Space'), ' jump'), K.h('span', K.h('span.kbd', '↓'), ' slide'), K.h('span', K.h('span.kbd', 'P'), ' pause'), K.h('span', 'or swipe')),
-        K.h('div.kr-legend', K.h('span', K.h('i.lg-coin'), 'Karanji +10'), K.h('span', K.h('i.lg-chai'), 'Chai: smash through'), K.h('span', K.h('i.lg-mag'), 'Headphones: magnet')),
-        K.h('div.krt-dodge', 'Dodge Mummy, Dadi, rishta aunties, flying chappals, baraats and DULHAN WANTED banners. Tap Aat to shoo him.'));
       const say = (t) => { note.textContent = t; note.classList.remove('in'); void note.offsetWidth; note.classList.add('in'); sfx('lane'); };
       const btn = (label, fn) => K.h('button.krt-btn', { onclick: e => { e.stopPropagation(); fn(e); } }, label);
       over.append(
         K.h('div.krt-top', K.h('div.krt-pill', K.h('b', 'BEST'), best.toLocaleString()), K.h('div.krt-pill.coin', K.h('span.kr-coin'), bank.toLocaleString()),
           K.h('button.krt-pill.snd', { onclick: e => { e.stopPropagation(); muted = !muted; localStorage.setItem('kos.kr.mute', muted ? '1' : '0'); e.currentTarget.textContent = muted ? 'Sound off' : 'Sound on'; } }, muted ? 'Sound off' : 'Sound on')),
         K.h('div.krt-logo', K.h('img', { src: K.coverImg.runaway, alt: 'Karan Runaway', draggable: 'false' })),
-        K.h('button.krt-tap.kr-go', { onclick: e => { e.stopPropagation(); start(); } }, 'TAP TO PLAY'), note,
-        K.h('div.krt-btns', btn('ME', () => say('Karan. 25. Single. Running. Jersey 69.')), btn('SHOP', () => say('Shop closed. Karan spent every karanji on chai.')), btn('MY TOWN', () => say('Population: 1 Karan, 400 aunties, 1 Aat.')), btn('HOW TO PLAY', () => help.classList.toggle('open'))),
-        help);
-      over.onclick = e => { if (state === 'menu' && e.target === over) start(); };
+        K.h('button.krt-tap.kr-go', { onclick: e => { e.stopPropagation(); start(); } }, 'TAP TO PLAY'),
+        note,
+        K.h('div.krt-btns', btn('ME', showMe), btn('SHOP', () => say('Shop closed. Karan spent every karanji on chai.')), btn('MY TOWN', () => say('Population: 1 Karan, 400 aunties, 1 Aat.')), btn('HOW TO PLAY', showHelp)));
+      over.onclick = e => { if (state === 'menu' && !sheet && (e.target === over || e.target.classList.contains('krt-logo'))) start(); };
+      win.body.focus({ preventScroll: true });
     }
     function togglePause() {
       if (state === 'play') { state = 'paused'; over.className = 'kr-over show'; over.innerHTML = ''; over.append(K.h('div.kr-card', K.h('h2', 'Paused'), K.h('p.muted', 'The Fan Club is also catching its breath. Briefly.'), K.h('div.row', { style: { justifyContent: 'center' } }, K.h('button.btn.primary.kr-go', { onclick: togglePause }, 'Resume'), K.h('button.btn', { onclick: menu }, 'Quit run')))); }
@@ -8422,6 +8501,7 @@ K.apps.register({
     }
     const keymap = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'up', w: 'up', W: 'up', ' ': 'up', ArrowDown: 'down', s: 'down', S: 'down' };
     win.body.addEventListener('keydown', e => {
+      if (sheet) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeSheet(); } return; }
       if (keymap[e.key]) { e.preventDefault(); if (!e.repeat) act(keymap[e.key]); return; }
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { e.preventDefault(); togglePause(); }
       if (state === 'over' && cine.classList.contains('show')) { e.preventDefault(); cine.click(); return; }
@@ -8434,7 +8514,7 @@ K.apps.register({
     win.runaway = { act, start, state: () => state, S: () => S };
     win.on('focus', () => setTimeout(() => { if (!win.body.contains(document.activeElement)) win.body.focus({ preventScroll: true }); }, 0));
     reset(); state = 'menu'; pauseBtn.style.display = 'none'; raf = requestAnimationFrame(frame); setTimeout(() => win.body.focus({ preventScroll: true }), 60);
-    K.gameBoot(win.body, { studio: 'kilo', title: 'KARAN RUNAWAY', tips: ['Warming up the Fan Club…', 'Mummy is printing DULHAN WANTED banners…', 'Dadi is polishing her glasses…', 'Aat is charging his ring light…'], onDone: menu });
+    K.gameKeys(win); K.gameBoot(win.body, { studio: 'kilo', title: 'KARAN RUNAWAY', tips: ['Warming up the Fan Club…', 'Mummy is printing DULHAN WANTED banners…', 'Dadi is polishing her glasses…', 'Aat is charging his ring light…'], onDone: menu });
   }
 });
 
@@ -8512,7 +8592,7 @@ K.apps.register({
     }
 
     /* ---------- state ---------- */
-    let L, p, ents, items, parts, floats, bumps, camX, timeLeft, score = 0, coins = 0, lives = 3, world = 1, stage = 1, state = 'boot', stateT = 0, keys = {}, raf, last = 0, msg = '', msgT = 0, combo = 0;
+    let jumpQ = false, jumpHoldT = 0, L, p, ents, items, parts, floats, bumps, camX, timeLeft, score = 0, coins = 0, lives = 3, world = 1, stage = 1, state = 'boot', stateT = 0, keys = {}, raf, last = 0, msg = '', msgT = 0, combo = 0;
     let best = K.best.get('kario'); let muted = localStorage.getItem('kos.ko.mute') === '1';
     const tile = (x, y) => (y < 0 || y >= ROWS || x < 0 || !L.g[y] || x >= L.g[y].length) ? ' ' : L.g[y][x];
     const solidAt = (x, y) => { if (y >= ROWS) return false; if (y < 0) return false; if (x < 0) return true; return SOLID.has(tile(x, y)); };
@@ -8551,6 +8631,8 @@ K.apps.register({
         const ty = Math.floor(b.y); const hits = []; for (let x = x0; x <= x1; x++) if (solidAt(x, ty)) hits.push(x);
         if (hits.length) { b.y = ty + 1; b.vy = 0; if (onBump) { const cx = b.x + b.w / 2; hits.sort((a, c) => Math.abs(a + .5 - cx) - Math.abs(c + .5 - cx)); onBump(hits[0], ty); } }
       }
+      // resting contact: standing still on a tile still counts as grounded
+      if (!b.ground && b.vy >= 0) { const feet = b.y + b.h, ty = Math.round(feet); if (Math.abs(feet - ty) < .03) for (let x = x0; x <= x1; x++) if (solidAt(x, ty)) { b.ground = true; b.y = ty - b.h; break; } }
       return hitX;
     }
     function bumpTile(x, y) {
@@ -8590,9 +8672,12 @@ K.apps.register({
       const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0); const max = keys.run ? RUN : WALK;
       if (dir) { p.face = dir; const a = (Math.sign(p.vx) && Math.sign(p.vx) !== dir) ? ACC * 1.8 : ACC; p.vx += dir * a * dt; if (Math.abs(p.vx) > max) p.vx = Math.sign(p.vx) * Math.max(max, Math.abs(p.vx) - FRIC * dt); }
       else { const f = FRIC * dt; p.vx = Math.abs(p.vx) <= f ? 0 : p.vx - Math.sign(p.vx) * f; }
-      if (keys.jump && !p.jumpHeld && p.ground) { p.vy = -(JUMP + Math.abs(p.vx) * .22); p.ground = false; sfx('jump'); }
+      if (jumpQ || (keys.jump && !p.jumpHeld)) { p.jumpBuf = .14; jumpQ = false; } else p.jumpBuf = Math.max(0, (p.jumpBuf || 0) - dt);
+      p.coyote = p.ground ? .09 : Math.max(0, (p.coyote || 0) - dt);
+      if (p.jumpBuf > 0 && p.coyote > 0) { jumpHoldT = 0; p.vy = -(JUMP + Math.abs(p.vx) * .22); p.ground = false; p.coyote = 0; p.jumpBuf = 0; sfx('jump'); }
       p.jumpHeld = !!keys.jump;
-      p.vy = Math.min(MAXFALL, p.vy + (p.vy < 0 && keys.jump ? GRAV_HOLD : GRAV) * dt);
+      jumpHoldT += dt;
+      p.vy = Math.min(MAXFALL, p.vy + (p.vy < 0 && (keys.jump || jumpHoldT < .05) ? GRAV_HOLD : GRAV) * dt);
       const steps = 2; for (let i = 0; i < steps; i++) moveBody(p, dt / steps, (x, y) => bumpTile(x, y));
       if (p.x < camX) { p.x = camX; p.vx = Math.max(0, p.vx); }
       if (p.ground) combo = 0;
@@ -8835,7 +8920,7 @@ K.apps.register({
     function intro() {
       state = 'intro'; loadLevel(); pauseBtn.style.display = 'none'; over.className = 'ko-over show ko-black'; over.innerHTML = '';
       over.append(K.h('div.ko-intro', K.h('div', `WORLD ${world}-${stage}`), K.h('div.ko-lives', K.h('span.ko-mini'), ' ×  ' + lives), K.h('div.ko-sub', pick(['Objective: reach the appraisal flag.', 'Tip: managers live in pipes. Do not make eye contact.', 'Tip: jump on meetings to cancel them.', 'Tip: green potion = big Kario. Safety third.']))));
-      later(2000, () => { if (state !== 'intro') return; clearOver(); state = 'play'; pauseBtn.style.display = ''; if (matchMedia('(pointer: coarse)').matches) pad.classList.add('on'); win.body.focus(); });
+      later(2000, () => { if (state !== 'intro') return; clearOver(); state = 'play'; pauseBtn.style.display = ''; if (touched || matchMedia('(pointer: coarse)').matches) pad.classList.add('on'); win.body.focus(); });
     }
     function gameOver() {
       state = 'over'; pauseBtn.style.display = 'none'; pad.classList.remove('on'); const nb = K.best.set('kario', score); best = K.best.get('kario');
@@ -8857,21 +8942,22 @@ K.apps.register({
     let timers = []; const later = (ms, fn) => timers.push(setTimeout(fn, ms));
 
     /* ---------- input ---------- */
-    const km = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'jump', w: 'jump', W: 'jump', ' ': 'jump', z: 'jump', Z: 'jump', Shift: 'run', x: 'run', X: 'run' };
+    const km = { ArrowLeft: 'left', a: 'left', A: 'left', ArrowRight: 'right', d: 'right', D: 'right', ArrowUp: 'jump', w: 'jump', W: 'jump', ' ': 'jump', z: 'jump', Z: 'jump', k: 'jump', K: 'jump', Shift: 'run', x: 'run', X: 'run', j: 'run', J: 'run', Control: 'run' };
     win.body.addEventListener('keydown', e => {
       if (state === 'title') { if (e.key === 'ArrowUp' || e.key === 'w') { e.preventDefault(); return title.nav(-1); } if (e.key === 'ArrowDown' || e.key === 's') { e.preventDefault(); return title.nav(1); } if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); return title.nav('enter'); } }
-      if (km[e.key]) { e.preventDefault(); keys[km[e.key]] = true; }
+      if (km[e.key]) { e.preventDefault(); if (km[e.key] === 'jump' && !e.repeat && state === 'play') jumpQ = true; keys[km[e.key]] = true; }
       if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { e.preventDefault(); togglePause(); }
       if (e.key === 'Enter' && (state === 'over' || state === 'story')) { const b = over.querySelector('.ko-go'); b && b.click(); }
     });
     win.body.addEventListener('keyup', e => { if (km[e.key]) keys[km[e.key]] = false; });
-    pad.querySelectorAll('.ko-pb').forEach(b => { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; b.setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, () => { keys[k] = false; })); });
+    let touched = false; win.body.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touched) { touched = true; if (state === 'play') pad.classList.add('on'); } }, true);
+    pad.querySelectorAll('.ko-pb').forEach(b => { const k = b.dataset.k; b.addEventListener('pointerdown', e => { e.preventDefault(); if (k === 'jump') jumpQ = true; keys[k] = true; b.setPointerCapture(e.pointerId); }); ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, () => { keys[k] = false; })); });
     win.on('blur', () => { keys = {}; if (state === 'play') togglePause(); });
     win.on('focus', () => setTimeout(() => { if (!win.body.contains(document.activeElement)) win.body.focus({ preventScroll: true }); }, 0));
     win.on('close', () => { cancelAnimationFrame(raf); timers.forEach(t => { clearTimeout(t); clearInterval(t); }); });
     win.kario = { state: () => state, P: () => p, L: () => L, ents: () => ents, keys, newGame, title, start: () => { newGame(); clearOver(); state = 'play'; }, setState: s => { state = s; }, story: () => { state = 'story'; showStory(); }, setStage: n => { stage = n; } };
 
-    world = 1; stage = 1; loadLevel(); raf = requestAnimationFrame(frame); setTimeout(() => win.body.focus({ preventScroll: true }), 60);
+    world = 1; stage = 1; loadLevel(); raf = requestAnimationFrame(frame); setTimeout(() => win.body.focus({ preventScroll: true }), 60); K.gameKeys(win);
     K.gameBoot(win.body, { studio: 'karantendo', title: 'SUPER KARIO', tips: ['Polishing moustache…', 'Hiding managers in pipes…', 'Filling ? blocks with karanjis…', 'Printing appraisal flag…'], onDone: title });
   }
 });
