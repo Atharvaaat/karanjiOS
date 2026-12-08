@@ -1528,6 +1528,19 @@ html.stage-on #desk-icons { opacity: 0; pointer-events: none; transition: opacit
 .krs-quote { margin: 14px 0 0; text-align: center; font-style: italic; color: #ffd23f; }
 @media (max-width: 560px) { .krs-cols, .krs-grid2 { grid-template-columns: 1fr; } .krs-me-head { grid-template-columns: 60px 1fr auto; } .krs-avatar { width: 60px; height: 60px; } }
 
+/* Super Kario title: art scales into the space between the HUD and the menu plate */
+.ko-over.ko-title.show { display: block; padding: 0 12px 14px; }
+.ko-title .ko-tbox { height: 100%; width: 100%; box-sizing: border-box; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 10px; padding: 4px 0 0; }
+.ko-title .ko-art { width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; animation: none; display: grid; place-items: center; container-type: size; }
+.ko-title .ko-art img { width: min(100cqh, 100cqw, 320px); height: min(100cqh, 100cqw, 320px); object-fit: cover; box-sizing: border-box; border: 4px solid #fff; border-radius: 6px; box-shadow: 0 0 0 4px #000, 8px 8px 0 4px rgba(0,0,0,.35); animation: ko-float 3s ease-in-out infinite; background: #000; }
+.ko-plate { max-width: 100%; box-sizing: border-box; gap: 6px; padding: 10px 18px; }
+.ko-opts { margin-top: 0; }
+.ko-tnote { min-height: 0; max-height: 0; overflow: hidden; font: 600 12px system-ui, sans-serif; color: #f8b800; text-align: center; transition: max-height .2s; }
+.ko-tnote.in { max-height: 40px; animation: ko-shake .4s; }
+@media (max-height: 520px) { .ko-copy, .ko-help { display: none; } .ko-opt { font-size: 11px; } .ko-plate { padding: 8px 14px; gap: 4px; } }
+.ko-title .ko-art { place-items: end center; }
+.ko-over.ko-title.show { padding-bottom: 22px; }
+
 </style>
 </head>
 <body>
@@ -4088,7 +4101,7 @@ K.motion = (function () {
         el.style.opacity = '';
         const r = el.getBoundingClientRect(); const t = K.shell.taskbarRect && K.shell.taskbarRect(win.app);
         let from;
-        if (t && t.width) { const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2); from = `translate(${dx}px, ${dy}px) scale(${t.width / r.width}, ${t.height / r.height})`; }
+        if (t && t.width && r.width && r.height) { const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2); from = `translate(${dx}px, ${dy}px) scale(${t.width / r.width}, ${t.height / r.height})`; }
         else { const lp = K.lastPointer; const fresh = Date.now() - lp.t < 1500; from = `translate(${fresh ? lp.x - (r.left + r.width / 2) : 0}px, ${fresh ? lp.y - (r.top + r.height / 2) : 40}px) scale(.2)`; }
         el.animate([{ transform: from, opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)', offset: .28 }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' });
         K.shell.bounce && K.shell.bounce(win.app);
@@ -4098,7 +4111,7 @@ K.motion = (function () {
       if (!on() || !win.el.animate) return Promise.resolve();
       const el = win.el; const r = el.getBoundingClientRect(); const t = K.shell.taskbarRect && K.shell.taskbarRect(win.app);
       let to;
-      if (t && t.width && !win._staged) { const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2); to = `translate(${dx}px, ${dy}px) scale(${t.width / r.width}, ${t.height / r.height})`; }
+      if (t && t.width && r.width && r.height && !win._staged) { const dx = t.left + t.width / 2 - (r.left + r.width / 2), dy = t.top + t.height / 2 - (r.top + r.height / 2); to = `translate(${dx}px, ${dy}px) scale(${t.width / r.width}, ${t.height / r.height})`; }
       else to = 'scale(.9) translateY(10px)';
       return new Promise(res => { const a = el.animate([{ transform: getComputedStyle(el).transform === 'none' ? 'none' : getComputedStyle(el).transform, opacity: 1 }, { opacity: .9, offset: .55 }, { transform: to, opacity: 0 }], { duration: t ? 420 : 200, easing: 'cubic-bezier(.55,0,.75,.15)', fill: 'forwards' }); a.onfinish = res; });
     },
@@ -7101,7 +7114,7 @@ K.apps.register({
 
 /* ============ Calculator ============ */
 K.apps.register({
-  id: 'calculator', name: 'KaranCalc', glyph: 'calculator', colors: ['#fb923c', '#c2410c'], width: 360, height: 560, minWidth: 300, minHeight: 460, description: 'Because mental math is overrated.', keywords: 'math calc numbers', exec: 'karanji-calc',
+  id: 'calculator', name: 'KaranCalc', single: true, glyph: 'calculator', colors: ['#fb923c', '#c2410c'], width: 360, height: 560, minWidth: 300, minHeight: 460, description: 'Because mental math is overrated.', keywords: 'math calc numbers', exec: 'karanji-calc',
   create(win) {
     let expr = '', result = '0', sci = false, deg = true, history = [], justEval = false;
     const exprEl = K.h('div.calc-expr.selectable'), resEl = K.h('div.calc-res.selectable');
@@ -7210,7 +7223,7 @@ K.apps.register({
 
 /* ============ Videos ============ */
 K.apps.register({
-  id: 'video', name: 'KaranFlix', glyph: 'film', colors: ['#818cf8', '#3730a3'], width: 900, height: 580, description: 'Plays videos you already own. Revolutionary.', keywords: 'movie player mp4 media vlc', opens: ['video'], exec: 'karanji-video',
+  id: 'video', name: 'KaranFlix', single: true, glyph: 'film', colors: ['#818cf8', '#3730a3'], width: 900, height: 580, description: 'Plays videos you already own. Revolutionary.', keywords: 'movie player mp4 media vlc', opens: ['video'], exec: 'karanji-video',
   create(win, args) {
     const ctx = K.session.ctx(); const home = K.session.user.home; let url = null, list = [], cur = -1;
     const video = K.h('video.vi-video', { controls: true, playsInline: true }); const side = K.h('div.vi-side');
@@ -7231,7 +7244,8 @@ K.apps.register({
     win.body.tabIndex = -1; win.body.addEventListener('keydown', e => { if (K.isTyping(e) || !video.src) return; if (e.key === ' ' && e.target !== video) { e.preventDefault(); video.paused ? video.play() : video.pause(); } if (e.key === 'ArrowRight') video.currentTime += 5; if (e.key === 'ArrowLeft') video.currentTime -= 5; if (e.key.toLowerCase() === 'f') video.requestFullscreen && video.requestFullscreen(); });
     const offs = [K.on('settings:change', k => { if (k === 'volume' || k === 'muted') applyVol(); })]; win.on('close', () => { offs.forEach(f => f()); video.pause(); if (url) URL.revokeObjectURL(url); });
     win.videoApp = { play }; scan(); if (args.path) play(args.path);
-  }
+  },
+  onReopen(win, args) { if (args.path && win.videoApp) win.videoApp.play(args.path); }
 });
 
 /* ============ Camera ============ */
@@ -7491,7 +7505,7 @@ K.best = { get: k => +(localStorage.getItem('kos.best.' + (K.session.user ? K.se
 
 /* ============ Need for Karan — pseudo-3D racer ============ */
 K.apps.register({
-  id: 'racer', name: 'Need for Karan', glyph: 'car', colors: ['#38bdf8', '#7c3aed'], width: 960, height: 620, minWidth: 520, minHeight: 380, description: 'Arcade racing. Speed limits are a social construct.', keywords: 'racing car game drive speed outrun', categories: ['Games'], exec: 'need-for-karan',
+  id: 'racer', name: 'Need for Karan', single: true, glyph: 'car', colors: ['#38bdf8', '#7c3aed'], width: 960, height: 620, minWidth: 520, minHeight: 380, description: 'Arcade racing. Speed limits are a social construct.', keywords: 'racing car game drive speed outrun', categories: ['Games'], exec: 'need-for-karan',
   create(win) {
     const cv = K.h('canvas.rc-cv'); const hud = K.h('div.rc-hud'); const overlay = K.h('div.rc-over');
     win.body.append(K.h('div.rc-wrap', cv, hud, overlay)); win.body.tabIndex = -1;
@@ -7717,7 +7731,7 @@ K.apps.register({
 
 /* ============ Karan 2048 ============ */
 K.apps.register({
-  id: 'game2048', name: 'Karan 2048', glyph: 'grid', colors: ['#f5c26b', '#e0912f'], width: 440, height: 620, minWidth: 360, minHeight: 520, description: 'Slide tiles. Merge numbers. Lose an afternoon.', keywords: '2048 puzzle game tiles', categories: ['Games'], exec: 'karan-2048',
+  id: 'game2048', name: 'Karan 2048', single: true, glyph: 'grid', colors: ['#f5c26b', '#e0912f'], width: 440, height: 620, minWidth: 360, minHeight: 520, description: 'Slide tiles. Merge numbers. Lose an afternoon.', keywords: '2048 puzzle game tiles', categories: ['Games'], exec: 'karan-2048',
   create(win) {
     let grid, tiles, score, best = K.best.get('2048'), id = 0, over = false, won = false, keepGoing = false;
     const board = K.h('div.g2-board'); const sc = K.h('div.g2-box', K.h('small', 'SCORE'), K.h('b', '0')), bs = K.h('div.g2-box', K.h('small', 'BEST'), K.h('b', String(best)));
@@ -7764,7 +7778,7 @@ K.apps.register({
 
 /* ============ KaranSweeper ============ */
 K.apps.register({
-  id: 'mines', name: 'KaranSweeper', glyph: 'grid', colors: ['#cbd5e1', '#64748b'], width: 560, height: 600, minWidth: 360, minHeight: 420, description: 'Find the mines. Or don’t. Your call.', keywords: 'minesweeper puzzle game', categories: ['Games'], exec: 'karan-sweeper',
+  id: 'mines', name: 'KaranSweeper', single: true, glyph: 'grid', colors: ['#cbd5e1', '#64748b'], width: 560, height: 600, minWidth: 360, minHeight: 420, description: 'Find the mines. Or don’t. Your call.', keywords: 'minesweeper puzzle game', categories: ['Games'], exec: 'karan-sweeper',
   create(win) {
     const LV = { Easy: [9, 9, 10], Medium: [16, 16, 40], Hard: [16, 30, 99] }; let lv = 'Easy', R, C, M, cells, started, ended, flags, timer, secs;
     const face = K.h('button.ms-face', { title: 'New game', onclick: () => reset() }); const mc = K.h('div.ms-lcd'), tc = K.h('div.ms-lcd');
@@ -7808,7 +7822,7 @@ K.apps.register({
 
 /* ============ Karanconda (snake) ============ */
 K.apps.register({
-  id: 'snake', name: 'Karanconda', glyph: 'activity', colors: ['#4ade80', '#15803d'], width: 560, height: 620, minWidth: 380, minHeight: 440, description: 'Eat apples. Grow. Avoid yourself. Life lessons.', keywords: 'snake game classic', categories: ['Games'], exec: 'karanconda',
+  id: 'snake', name: 'Karanconda', single: true, glyph: 'activity', colors: ['#4ade80', '#15803d'], width: 560, height: 620, minWidth: 380, minHeight: 440, description: 'Eat apples. Grow. Avoid yourself. Life lessons.', keywords: 'snake game classic', categories: ['Games'], exec: 'karanconda',
   create(win) {
     const N = 22; const cv = K.h('canvas.sn-cv'); const score = K.h('b', '0'); const bestEl = K.h('b', String(K.best.get('snake'))); const over = K.h('div.rc-over');
     win.body.append(K.h('div.toolbar', K.h('span', 'Score '), score, K.h('div.sep'), K.h('span.dim', 'Best '), bestEl, K.h('div.grow'), K.h('span.dim', { style: { fontSize: '12px' } }, 'Arrows / WASD · P pause')), K.h('div.sn-wrap', cv, over)); win.body.tabIndex = -1;
@@ -7973,7 +7987,7 @@ K.apps.register({
 
 /* ============ Karan Runaway — endless runner (a loving spoof) ============ */
 K.apps.register({
-  id: 'runaway', name: 'Karan Runaway', glyph: 'activity', colors: ['#ff8a4c', '#e2366c'], width: 980, height: 660, minWidth: 520, minHeight: 420,
+  id: 'runaway', name: 'Karan Runaway', single: true, glyph: 'activity', colors: ['#ff8a4c', '#e2366c'], width: 980, height: 660, minWidth: 520, minHeight: 420,
   description: 'Run, Karan, run. The Fan Club wants selfies.', keywords: 'runner subway surfers temple run endless game run chase', categories: ['Games'], exec: 'karan-runaway',
   create(win) {
     const cv = K.h('canvas.kr-cv'); const hud = K.h('div.kr-hud'); const over = K.h('div.kr-over'); const pauseBtn = K.h('button.kr-pause', { title: 'Pause (P)', html: K.icon('pause', 16), onclick: () => togglePause() });
@@ -8520,7 +8534,7 @@ K.apps.register({
 
 /* ============ Super Kario — side-scrolling platformer (a loving spoof) ============ */
 K.apps.register({
-  id: 'kario', name: 'Super Kario', glyph: 'activity', colors: ['#ff6b35', '#7b3fe4'], width: 960, height: 640, minWidth: 520, minHeight: 400,
+  id: 'kario', name: 'Super Kario', single: true, glyph: 'activity', colors: ['#ff6b35', '#7b3fe4'], width: 960, height: 640, minWidth: 520, minHeight: 400,
   description: 'Jump on meetings. Collect karanjis. Rescue your appraisal.', keywords: 'mario platformer jump game super kario retro', categories: ['Games'], exec: 'super-kario',
   create(win) {
     const cv = K.h('canvas.ko-cv'); const over = K.h('div.ko-over');
@@ -8874,7 +8888,7 @@ K.apps.register({
       ctx.fillText('WORLD', col * 2.2, y1); ctx.fillText(` ${world}-${stage}`, col * 2.2, y2);
       ctx.fillText('TIME', col * 3.15, y1); ctx.fillText(state === 'title' ? '' : String(Math.ceil(timeLeft)).padStart(3, ' '), col * 3.15, y2);
       ctx.shadowColor = 'transparent';
-      if (msgT > 0 && msg) { ctx.globalAlpha = Math.min(1, msgT * 2); ctx.font = `700 ${Math.max(12, fs * 1.1)}px system-ui, sans-serif`; ctx.textAlign = 'center'; const w = ctx.measureText(msg).width + 30; ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(W / 2 - w / 2, y2 + fs * 1.2, w, fs * 2.6, fs * 1.3); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(msg, W / 2, y2 + fs * 2.9); ctx.globalAlpha = 1; }
+      if (msgT > 0 && msg && state !== 'title') { ctx.globalAlpha = Math.min(1, msgT * 2); ctx.font = `700 ${Math.max(12, fs * 1.1)}px system-ui, sans-serif`; ctx.textAlign = 'center'; const w = ctx.measureText(msg).width + 30; ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(W / 2 - w / 2, y2 + fs * 1.2, w, fs * 2.6, fs * 1.3); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(msg, W / 2, y2 + fs * 2.9); ctx.globalAlpha = 1; }
     }
     function render() {
       const W = cv.width, H = cv.height; drawBg();
@@ -8895,22 +8909,24 @@ K.apps.register({
       const dpr = Math.min(2, devicePixelRatio || 1); const cw = Math.round(cv.clientWidth * dpr), ch = Math.round(cv.clientHeight * dpr);
       if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
       S = cv.height / (ROWS * 16);
+      if (state === 'title') { const pt = Math.round(cv.clientHeight * .165) + 'px'; if (over.style.paddingTop !== pt) over.style.paddingTop = pt; }
       if (state === 'title' || state === 'boot') { camX += dt * 2.2; if (camX > L.w - viewW() - 1) camX = 0; msgT = Math.max(0, msgT - dt); }
       else if (state === 'play' || state === 'dying' || state === 'flag') update(dt);
       render();
     }
 
     /* ---------- screens ---------- */
-    function clearOver() { over.className = 'ko-over'; over.innerHTML = ''; }
+    function clearOver() { over.className = 'ko-over'; over.innerHTML = ''; over.style.paddingTop = ''; }
     function title() {
       state = 'title'; world = 1; stage = 1; loadLevel(); msgT = 0; pauseBtn.style.display = 'none'; pad.classList.remove('on');
       over.className = 'ko-over show ko-title'; over.innerHTML = '';
-      let sel = 0; const opts = [['1 PLAYER GAME', () => newGame()], ['2 PLAYER GAME', () => { say('Player 2 is in a meeting. Kario goes alone.', 2.6); items2[1].classList.add('nope'); setTimeout(() => items2[1].classList.remove('nope'), 500); }], ['SOUND ' + (muted ? 'OFF' : 'ON'), e => { muted = !muted; localStorage.setItem('kos.ko.mute', muted ? '1' : '0'); items2[2].querySelector('b').textContent = 'SOUND ' + (muted ? 'OFF' : 'ON'); }]];
+      const tnote = K.h('div.ko-tnote');
+      let sel = 0; const opts = [['1 PLAYER GAME', () => newGame()], ['2 PLAYER GAME', () => { tnote.textContent = pick(['Player 2 is in a meeting. Kario goes alone.', 'Player 2 is on leave. Kario goes alone.', 'Player 2 got promoted. Kario goes alone.']); tnote.classList.remove('in'); void tnote.offsetWidth; tnote.classList.add('in'); items2[1].classList.add('nope'); setTimeout(() => items2[1].classList.remove('nope'), 500); }], ['SOUND ' + (muted ? 'OFF' : 'ON'), e => { muted = !muted; localStorage.setItem('kos.ko.mute', muted ? '1' : '0'); items2[2].querySelector('b').textContent = 'SOUND ' + (muted ? 'OFF' : 'ON'); }]];
       const items2 = opts.map(([t, fn], i) => K.h('button.ko-opt', { onclick: () => { sel = i; mark(); fn(); }, onmouseenter: () => { sel = i; mark(); } }, K.h('span.ko-cur'), K.h('b', t)));
       const mark = () => items2.forEach((b, i) => b.classList.toggle('sel', i === sel));
       over.append(K.h('div.ko-tbox',
         K.h('div.ko-art', K.h('img', { src: K.coverImg.kario, alt: 'Super Kario', draggable: 'false' })),
-        K.h('div.ko-plate', K.h('div.ko-opts', ...items2),
+        K.h('div.ko-plate', K.h('div.ko-opts', ...items2), tnote,
           K.h('div.ko-top', 'TOP- ' + String(best).padStart(6, '0')),
           K.h('div.ko-copy', '© 2026 KARANTENDO · NO PLUMBERS WERE HARMED'),
           K.h('div.ko-help', '← → move · ↑ / Space jump · Shift run · P pause'))));
@@ -8918,25 +8934,25 @@ K.apps.register({
     }
     function newGame() { score = 0; coins = 0; lives = 3; world = 1; stage = 1; intro(); }
     function intro() {
-      state = 'intro'; loadLevel(); pauseBtn.style.display = 'none'; over.className = 'ko-over show ko-black'; over.innerHTML = '';
+      state = 'intro'; loadLevel(); pauseBtn.style.display = 'none'; over.className = 'ko-over show ko-black'; over.innerHTML = ''; over.style.paddingTop = '';
       over.append(K.h('div.ko-intro', K.h('div', `WORLD ${world}-${stage}`), K.h('div.ko-lives', K.h('span.ko-mini'), ' ×  ' + lives), K.h('div.ko-sub', pick(['Objective: reach the appraisal flag.', 'Tip: managers live in pipes. Do not make eye contact.', 'Tip: jump on meetings to cancel them.', 'Tip: green potion = big Kario. Safety third.']))));
       later(2000, () => { if (state !== 'intro') return; clearOver(); state = 'play'; pauseBtn.style.display = ''; if (touched || matchMedia('(pointer: coarse)').matches) pad.classList.add('on'); win.body.focus(); });
     }
     function gameOver() {
       state = 'over'; pauseBtn.style.display = 'none'; pad.classList.remove('on'); const nb = K.best.set('kario', score); best = K.best.get('kario');
-      over.className = 'ko-over show ko-black'; over.innerHTML = '';
+      over.className = 'ko-over show ko-black'; over.innerHTML = ''; over.style.paddingTop = '';
       over.append(K.h('div.ko-intro', K.h('div', 'GAME OVER'), K.h('div.ko-sub', 'HR will contact you shortly.'), K.h('div.ko-sub', `SCORE ${String(score).padStart(6, '0')}${nb ? ' · NEW TOP SCORE' : ''}`),
         K.h('div.row', { style: { justifyContent: 'center', gap: '10px', marginTop: '14px' } }, K.h('button.btn.primary.ko-go', { onclick: newGame }, 'Continue'), K.h('button.btn', { onclick: title }, 'Title screen'))));
     }
     function showStory() {
-      pauseBtn.style.display = 'none'; over.className = 'ko-over show ko-black'; over.innerHTML = ''; const nb = K.best.set('kario', score); best = K.best.get('kario');
+      pauseBtn.style.display = 'none'; over.className = 'ko-over show ko-black'; over.innerHTML = ''; over.style.paddingTop = ''; const nb = K.best.set('kario', score); best = K.best.get('kario');
       const l1 = K.h('div.ko-type'), l2 = K.h('div.ko-type.l2');
       over.append(K.h('div.ko-intro.story', l1, l2, K.h('div.ko-sub', `SCORE ${String(score).padStart(6, '0')}${nb ? ' · NEW TOP SCORE' : ''}`), K.h('button.btn.primary.ko-go', { onclick: () => { world++; stage = 1; intro(); } }, `Continue to World ${world + 1}-1`)));
       type(l1, 'THANK YOU KARIO!', () => type(l2, 'BUT YOUR APPRAISAL IS IN ANOTHER QUARTER.'));
     }
     function type(el, text, done) { let n = 0; const iv = setInterval(() => { if (!el.isConnected) return clearInterval(iv); el.textContent = text.slice(0, ++n); if (n % 2) sfx('bump'); if (n >= text.length) { clearInterval(iv); done && setTimeout(done, 350); } }, 55); timers.push(iv); }
     function togglePause() {
-      if (state === 'play') { state = 'paused'; over.className = 'ko-over show ko-dim'; over.innerHTML = ''; over.append(K.h('div.ko-intro', K.h('div', 'PAUSED'), K.h('div.ko-sub', 'Kario is on a chai break.'), K.h('div.row', { style: { justifyContent: 'center', gap: '10px', marginTop: '14px' } }, K.h('button.btn.primary.ko-go', { onclick: togglePause }, 'Resume'), K.h('button.btn', { onclick: title }, 'Quit to title')))); }
+      if (state === 'play') { state = 'paused'; over.className = 'ko-over show ko-dim'; over.innerHTML = ''; over.style.paddingTop = ''; over.append(K.h('div.ko-intro', K.h('div', 'PAUSED'), K.h('div.ko-sub', 'Kario is on a chai break.'), K.h('div.row', { style: { justifyContent: 'center', gap: '10px', marginTop: '14px' } }, K.h('button.btn.primary.ko-go', { onclick: togglePause }, 'Resume'), K.h('button.btn', { onclick: title }, 'Quit to title')))); }
       else if (state === 'paused') { clearOver(); state = 'play'; win.body.focus(); last = performance.now(); }
     }
     let timers = []; const later = (ms, fn) => timers.push(setTimeout(fn, ms));
