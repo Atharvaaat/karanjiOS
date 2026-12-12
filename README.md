@@ -29,7 +29,8 @@ Made for Karan's birthday.
 |---|---|
 | KaranShell (Terminal) | bash-like shell: pipes, redirection, `&&`/`||`, variables, `$(...)`, `$((...))`, globs, `if`/`for`/`while`/`case`, functions, scripts, aliases, history, tab completion, tabs, themes; 130+ commands including `ls find grep sed awk sort cut xargs diff chmod chown sudo su passwd useradd usermod top ps kill curl neofetch` |
 | Karanplorer (Files) | grid/list views, breadcrumbs, search, drag & drop, cut/copy/paste, rename, Quick Look (Space), properties with permission/owner editor, import from your computer |
-| KaranjiFox (Browser) | tabs, address bar with suggestions, bookmarks, history, Wikipedia reader view, YouTube embedded player, `file://` access to your files |
+| KaranjiFox (Browser) | tabs inside the window, address bar with suggestions, bookmarks, history, back/forward through in-page navigation, Wikipedia reader view, YouTube embedded player, `file://` access to your files. Websites load directly over your own internet connection, with no proxy |
+| KChat (Messenger) | WhatsApp-style chat over Karanet: pair with a QR code or invite code, one-to-one and group chats, ticks (sent, delivered, read), typing indicator, replies, delete for everyone, photos, files, voice messages, voice and video calls, safety codes. No servers: devices talk directly on the same Wi-Fi |
 | Karan Code (Editor) | tabs, syntax highlighting, find & replace, Markdown and HTML live preview, save as administrator |
 | Karan Settings | appearance, taskbar/dock, windows, users & groups, date & time, sound, default apps, storage, backup & restore |
 | KaranTop (System Monitor) | processes (end task), live CPU / memory / FPS charts |
@@ -54,4 +55,5 @@ Use **Quick Settings › Full screen** so the browser lets karanjiOS capture key
 
 ## Notes
 - Everything is stored locally in your browser. Use Settings › Storage › Export backup to save a copy.
-- A web page can't embed a real browser engine, so KaranjiFox fetches pages through a public CORS relay and renders them in a locked sandbox (links and forms stay inside KaranjiFox). Sites that need logins or heavy scripts may still need a real tab — there's a button for that. Don't log in to your bank here.
+- KaranjiFox loads sites directly from the web. Sites that forbid being shown inside other pages (most logins, banks, GitHub, big social networks) get a clear card instead of being forced through a third-party proxy.
+- Karanet has no server of any kind. Two devices are introduced once by exchanging an invite and a reply code (QR or copy/paste), and connected friends introduce each other after that. Connections are WebRTC data channels (encrypted by the browser), every identity is an ECDSA key that proves itself with a signature, and chats are stored only on the devices in the conversation. After a restart, connect to any one friend who is online to rejoin. Both devices need to be on the same network.
